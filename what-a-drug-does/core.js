@@ -13,9 +13,9 @@ const SHORT = { nicotine: "nicotine", alcohol: "alcohol", benzos: "the medicine"
 const MIND = [
   "Everything is about getting through the day. Fear, shame and doubt are loud, and the mind keeps offering one easy way to make it stop. Being near people who understand matters more now than at any other point.",
   "The body is quieter but the mind is not. Days feel long and empty, and small stresses feel enormous. Some people feel briefly wonderful and then crash. Cravings arrive suddenly, attached to places, people and times of day.",
-  "Life has to be rebuilt without the thing it was organised around: new routines, repaired trust, and sometimes grief for what was lost. Mood is steadier but can still dip for no clear reason. Many relapses happen in this stretch, and a relapse is a setback, not the end.",
+  "Life has to be rebuilt without the thing it was organised around: new routines, repaired trust, and sometimes grief for what was lost. Mood is steadier but can still dip for no clear reason. Most relapses happen in the first weeks and months, and a relapse is a setback, not the end.",
   "The drug no longer runs the day. Confidence returns, and so do feelings that were being numbed, some welcome and some painful. Anniversaries, stress and old company can still bring a strong urge, usually a brief one.",
-  "For most people this is simply life now. Urges are rare and pass quickly. Studies that follow people for years find that the longer someone stays stopped, the less likely a return becomes.",
+  "For most people this is simply life now. Urges are rare and pass quickly. Studies that follow people for years find that the longer someone stays stopped, the less likely a return becomes, though the risk never falls to zero.",
 ];
 const MIND_AFTER = [
   "Most people spend the following days making sense of the experience. If it was frightening, anxiety or low mood can follow for a while.",
@@ -93,16 +93,16 @@ const TIME = {
 
 /* What the brain is doing at each stage of recovery, by the way the drug acted. */
 const BRAIN_REC = {
-  reward: ["The drug is gone, but the cells are still built for it: few receivers, little signal in storage. The reward signal sits far below normal, which is why nothing feels good.",
+  reward: ["The drug is gone, but the cells are still built for it: few receivers, little signal in storage. The reward signal sits far below normal, which is part of why little feels worth doing.",
     "Stores of signal begin to refill. The receivers have not come back yet, so ordinary pleasures still arrive muffled.",
     "Receivers are slowly being rebuilt. The reward signal starts to answer to ordinary things again, unevenly.",
     "Most of the machinery is back. The brain still remembers the drug, and reminders can set off a sharp response.",
-    "The cells look close to those of someone who never used. For most people what remains is memory, not damage."],
+    "In brain scans much of the change has reversed. How completely varies with the drug and with how heavily it was used."],
   sedative: ["The brain's brake is still turned down from months of having it pressed for it. With the drug gone there is too little braking, so everything runs too fast and too loud.",
     "The brake is being turned back up, unevenly. That is why calm and panic can alternate without warning.",
     "Brake and accelerator approach their old balance. Sleep is usually the last thing to settle.",
-    "The balance is restored for most people.",
-    "The balance is stable."],
+    "For many people the balance is largely restored.",
+    "For many people the balance is largely restored and stable."],
   psychedelic: ["The receivers that were held on have turned themselves down for a few days.", "The receivers are back to normal.",
     "Nothing further is changing.", "Nothing further is changing.", "Nothing further is changing."],
   antagonist: ["The blockade is gone, and the go signal that was turned up to get past it is briefly too strong.",
@@ -133,7 +133,7 @@ const STAGE_LEAD = [
   "The storm has passed. What is left is flat, tired and raw.",
   "Slow rebuilding. Good days begin to appear, and so do setbacks.",
   "A different life is taking shape.",
-  "For most people the brain has done most of its repair.",
+  "For many people, much of the brain's repair is done by now.",
 ];
 const STAGE_LEAD_AFTER = ["The day or two afterwards.", "Weeks later.", "Months later.", "A year later.", "Two years later."];
 
@@ -157,8 +157,8 @@ const BODY_TWO = [
 ];
 /* The messenger shown in the picture, in plain words first. */
 const SIGNALS = {
-  dopamine: "the reward signal (dopamine)", GABA: "the brake signal (GABA)",
-  glutamate: "the go signal (glutamate)", serotonin: "the mood signal (serotonin)",
+  dopamine: "the reward and wanting signal (dopamine)", GABA: "the brake signal (GABA)",
+  glutamate: "the go signal (glutamate)", serotonin: "a signal involved in mood and perception (serotonin)",
 };
 const OPIOID_WARN = "After any break, tolerance falls quickly. Returning to an earlier amount is a common cause of fatal overdose. Medicines such as buprenorphine and methadone ease withdrawal and lower the risk of death, and naloxone can reverse an overdose.";
 

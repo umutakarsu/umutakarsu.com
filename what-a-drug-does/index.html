@@ -147,7 +147,7 @@
         <p class="lead"><b>Send.</b> One cell releases a chemical signal, the bright dots, into the gap.</p>
         <p class="lead"><b>Receive.</b> The next cell catches the signal. That is the message arriving.</p>
         <p class="lead"><b>Clean up.</b> The first cell takes the signal back, so the message stays short and clear.</p>
-        <p>Every drug here interferes with one of these three steps. That is all a drug is doing, and it is why the effects can be undone.</p>
+        <p>Every drug here interferes with at least one of these three steps. Because the brain keeps adjusting, much of what a drug changes can recover after stopping, though not always all of it.</p>
         <div class="actions"><button class="btn" data-go="#/choose">Choose what to look at</button></div>
       </div>
     </div>
@@ -251,7 +251,7 @@ const SEEING = {
 };
 const MONTHS = {
   reward: "The brain has adapted. The next cell has removed some receivers and the first cell holds less signal. The same amount of drug now does less, and without it there is too little.",
-  potentiate: "The brain has removed some of its brake receivers to compensate. The drug works less well, and without it the brake is too weak.",
+  potentiate: "The brain has made its brake receivers respond less, to compensate. The drug works less well, and without it the brake is too weak.",
   agonist: "The brain has removed some receivers to compensate. The drug works less well.",
   antagonist: "The brain sends more signal to get past the blockade. More drug is needed for the same effect.",
   dampen: "The brain pushes harder to release its signal. More drug is needed, and without it the signal overshoots.",
@@ -502,7 +502,7 @@ function renderDrug() {
     $("r-over").textContent = (d.after ? "After " : "Recovering from ") + lower;
     $("r-intro").textContent = d.after
       ? "This drug does not cause physical dependence. This is what the days, months and years afterwards tend to look like."
-      : named("Stopping is the hardest part. The brain has rebuilt itself around the drug, and it has to rebuild itself again without it. That can take up to two years, and for a while it feels worse before it feels better.", d);
+      : named("Stopping is the hardest part. The brain has rebuilt itself around the drug, and it has to rebuild itself again without it. That takes weeks for some drugs and a year or more for others, and for a while it feels worse before it feels better.", d);
     const w = $("r-warn"); w.hidden = !d.warn; if (d.warn) w.querySelector("span").textContent = d.warn;
     showRec();
   }
