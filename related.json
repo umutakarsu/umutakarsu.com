@@ -2,7 +2,6 @@
  "interests": {
   "title": "Interests",
   "kind": "List",
-  "image": "planets/enceladus.jpg",
   "near": [
    "bci-drawings"
   ],
@@ -14,7 +13,6 @@
  "questions": {
   "title": "Questions",
   "kind": "List",
-  "image": "planets/mimas.jpg",
   "near": [
    "reality-is-relational"
   ],
@@ -26,7 +24,6 @@
  "things-to-remember": {
   "title": "Things to Remember",
   "kind": "List",
-  "image": "planets/ariel.jpg",
   "near": [
    "behind-perception",
    "reality-is-relational",
@@ -40,7 +37,6 @@
  "principles": {
   "title": "Principles",
   "kind": "List",
-  "image": "planets/ceres.jpg",
   "near": [
    "mentors-table",
    "resilience-high-school"
@@ -53,7 +49,6 @@
  "projects": {
   "title": "Projects",
   "kind": "List",
-  "image": "planets/triton.jpg",
   "near": [
    "bci-drawings",
    "artificial-synesthesia",
@@ -67,7 +62,6 @@
  "research": {
   "title": "Research",
   "kind": "List",
-  "image": "planets/miranda.jpg",
   "near": [
    "deepfake-research",
    "beyond-the-pill"
@@ -80,7 +74,6 @@
  "good-reads": {
   "title": "Good Reads",
   "kind": "List",
-  "image": "planets/vesta.jpg",
   "near": [
    "mentors-table",
    "brainnn"
@@ -93,7 +86,6 @@
  "my-people": {
   "title": "My People",
   "kind": "List",
-  "image": "planets/tethys.jpg",
   "near": [
    "curiosity-creates",
    "reality-is-relational",
@@ -107,7 +99,6 @@
  "reality-is-relational": {
   "title": "reality is relational",
   "kind": "Essay",
-  "image": "planets/earth.jpg",
   "near": [
    "curiosity-creates",
    "behind-perception",
@@ -122,7 +113,6 @@
  "behind-perception": {
   "title": "Behind Perception",
   "kind": "Essay",
-  "image": "planets/venus.jpg",
   "near": [
    "cave-crowd-ubermensch",
    "deepfake-research",
@@ -137,7 +127,6 @@
  "helsinki-thoughts": {
   "title": "Helsinki thoughts",
   "kind": "Essay",
-  "image": "planets/europa.jpg",
   "near": [
    "istanbul-reflections",
    "resilience-high-school",
@@ -152,7 +141,6 @@
  "istanbul-reflections": {
   "title": "Istanbul Reflections",
   "kind": "Essay",
-  "image": "planets/jupiter.jpg",
   "near": [
    "helsinki-thoughts",
    "resilience-high-school",
@@ -167,7 +155,6 @@
  "curiosity-creates": {
   "title": "Curiosity Creates",
   "kind": "Essay",
-  "image": "planets/titania.jpg",
   "near": [
    "just-learn",
    "behind-perception",
@@ -182,7 +169,6 @@
  "cave-crowd-ubermensch": {
   "title": "The Cave, the Crowd, and the Übermensch",
   "kind": "Essay",
-  "image": "planets/io.jpg",
   "near": [
    "behind-perception",
    "mentors-table",
@@ -197,7 +183,6 @@
  "resilience-high-school": {
   "title": "I Treated My Last Year of High School as a Mental Challenge to Grow Resilience",
   "kind": "Essay",
-  "image": "planets/mars.jpg",
   "near": [
    "istanbul-reflections",
    "helsinki-thoughts",
@@ -212,7 +197,6 @@
  "brainnn": {
   "title": "brainnn",
   "kind": "Project",
-  "image": "planets/neptune.jpg",
   "near": [
    "neurodivergent-brain-sim",
    "bci-drawings",
@@ -226,7 +210,6 @@
  "loop": {
   "title": "Loop",
   "kind": "Project",
-  "image": "planets/saturn.jpg",
   "near": [
    "just-learn",
    "artificial-synesthesia",
@@ -240,7 +223,6 @@
  "artificial-synesthesia": {
   "title": "SynapseFlow",
   "kind": "Project",
-  "image": "planets/ganymede.jpg",
   "near": [
    "bci-drawings",
    "neurodivergent-brain-sim",
@@ -254,7 +236,6 @@
  "bci-drawings": {
   "title": "BCI Engineering Drawings",
   "kind": "Project",
-  "image": "planets/uranus.jpg",
   "near": [
    "artificial-synesthesia",
    "brainnn",
@@ -268,7 +249,6 @@
  "gradway": {
   "title": "Gradway",
   "kind": "Project",
-  "image": "planets/dione.jpg",
   "near": [
    "code-startups",
    "countdown"
@@ -281,7 +261,6 @@
  "just-learn": {
   "title": "Just Learn",
   "kind": "Project",
-  "image": "planets/mercury.jpg",
   "near": [
    "curiosity-creates",
    "loop"
@@ -294,7 +273,6 @@
  "countdown": {
   "title": "Countdown",
   "kind": "Project",
-  "image": "planets/iapetus.jpg",
   "near": [
    "artificial-synesthesia",
    "code-startups",
@@ -308,7 +286,6 @@
  "code-startups": {
   "title": "CODE University of Applied Sciences Startups",
   "kind": "Project",
-  "image": "planets/callisto.jpg",
   "near": [
    "gradway",
    "countdown"
@@ -321,7 +298,6 @@
  "mentors-table": {
   "title": "Mentors Table",
   "kind": "Project",
-  "image": "planets/rhea.jpg",
   "near": [
    "cave-crowd-ubermensch",
    "resilience-high-school",
@@ -335,7 +311,6 @@
  "neurodivergent-brain-sim": {
   "title": "Neurodivergent Brain Simulator",
   "kind": "Project",
-  "image": "planets/charon.jpg",
   "near": [
    "brainnn",
    "beyond-the-pill",
@@ -349,7 +324,6 @@
  "deepfake-research": {
   "title": "Deepfake: Utopia Meets Reality",
   "kind": "Research",
-  "image": "planets/titan.jpg",
   "near": [
    "behind-perception",
    "beyond-the-pill",
@@ -363,7 +337,6 @@
  "beyond-the-pill": {
   "title": "Beyond the Pill",
   "kind": "Research",
-  "image": "planets/pluto.jpg",
   "near": [
    "neurodivergent-brain-sim",
    "deepfake-research",

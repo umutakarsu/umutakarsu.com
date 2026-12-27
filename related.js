@@ -23,6 +23,17 @@
   const start = Math.min(...seen.map((s) => s.x - (s.r || 14))) - 1;
   const span = Math.max(...seen.map((s) => s.x + 14)) + 1 - start;
 
+  // Planets belong to no page: each visit deals a fresh, repeat-free set.
+  const planets = ("earth venus europa jupiter titania io mars neptune saturn ganymede uranus dione mercury iapetus " +
+    "callisto rhea charon titan pluto enceladus mimas ariel ceres triton miranda vesta tethys").split(" ");
+  const deal = () => {
+    const deck = [...planets];
+    for (const image of map.querySelectorAll("image")) {
+      const [name] = deck.splice(Math.floor(Math.random() * deck.length), 1);
+      image.setAttribute("href", `planets/${name}.jpg`);
+    }
+  };
+
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -78,7 +89,7 @@
     const place = svg("g", { transform: `translate(${s.x} ${s.y})` });
     const photo = svg("g", { class: "related-photo" });
     const disc = svg("g", { "clip-path": "url(#related-disc)" });
-    disc.append(svg("image", { href: pages[s.slug].image, x: -14, y: -14, width: 28, height: 28 }));
+    disc.append(svg("image", { x: -14, y: -14, width: 28, height: 28 }));
     photo.append(disc);
     place.append(photo);
     g.append(svg("circle", { cx: s.x, cy: s.y, r: 19, class: "related-hit" }), place);
@@ -89,7 +100,9 @@
     g.addEventListener("blur", () => hide(g));
     map.append(g);
   }
+  deal();
   addEventListener("pagehide", () => hide());
+  addEventListener("pageshow", (e) => { if (e.persisted) deal(); }); // back button
 
   const box = el("nav", "related");
   box.setAttribute("aria-label", "Related articles");

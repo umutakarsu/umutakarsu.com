@@ -91,7 +91,6 @@ def neighbours(p):
 
 
 near = {p: neighbours(p) for p in pages}
-planets = json.loads((ROOT / "tools/planets.json").read_text())
 out = {}
 for p in pages:
     markup = read(p)
@@ -103,8 +102,7 @@ for p in pages:
     # One step further: a neighbour of the closest neighbour.
     beyond = next(([i, q] for i, n in enumerate(near[p]) for q in near[n]
                    if q != p and q not in near[p]), None)
-    planet = planets.get(p) or list(planets.values())[len(p) % len(planets)]
-    out[p] = {"title": title, "kind": kinds[p], "image": planet["image"],
+    out[p] = {"title": title, "kind": kinds[p],
               "near": near[p], "beyond": beyond}
     if date:
         month, rest = clean(date.group(1)).split(" ", 1)
