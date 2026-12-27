@@ -160,7 +160,17 @@
     <h1>What would you like to look at?</h1>
     <p class="lead">Cigarettes and twenty widely used drugs.</p>
     <div class="groups" id="list"></div>
-    <p class="fine" style="margin-top:44px;max-width:40em">This page simplifies a great deal and has not been reviewed by a medical professional. It is not medical advice. The words of people who have lived this are quoted briefly, with a link to where each was published.</p>
+    <p class="fine" style="margin-top:44px;max-width:40em">This page simplifies a great deal and has not been reviewed by a medical professional. It is not medical advice. The words of people who have lived this are quoted briefly, with a link to where each was published. <a href="#/sources">Sources for the facts on this page</a>.</p>
+  </div>
+</section>
+
+<section class="screen" id="sources">
+  <div class="page narrow">
+    <button class="back" data-go="#/choose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>All drugs</button>
+    <h1>Sources</h1>
+    <p class="lead">The statements on this page were checked against these sources. Where the evidence is thin or comes from one small study, the page says so.</p>
+    <p>Two limits. The section on stimulants has had only its central brain-scan finding checked. The moving picture of two brain cells is an illustration: the amounts in it are not measurements.</p>
+    <div id="source-list"></div>
   </div>
 </section>
 
@@ -234,6 +244,7 @@
 
 <script src="core.js"></script>
 <script src="voices.js"></script>
+<script src="sources.js"></script>
 <script src="forest.js"></script>
 <script>
 "use strict";
@@ -520,7 +531,7 @@ function tick() {
 function route() {
   const parts = location.hash.replace(/^#\/?/, "").split("/");
   const drug = parts[0] === "s" ? BY_ID[parts[1]] : null;
-  const name = drug ? "view" : ["basics", "choose"].includes(parts[0]) ? parts[0] : "intro";
+  const name = drug ? "view" : ["basics", "choose", "sources"].includes(parts[0]) ? parts[0] : "intro";
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === name));
   window.scrollTo(0, 0);
   if (name === "intro") forest.start(); else forest.stop();
@@ -549,6 +560,17 @@ function buildList() {
   });
 }
 
+(function buildSources() {
+  const box = $("source-list");
+  for (const [group, items] of SOURCES) {
+    const h = document.createElement("h2"); h.className = "sub"; h.textContent = group; box.appendChild(h);
+    for (const [what, name, url] of items) {
+      const p = document.createElement("p"); p.style.fontSize = "17px";
+      const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = name;
+      p.append(what + ". ", a); box.appendChild(p);
+    }
+  }
+})();
 document.addEventListener("click", (e) => { const go = e.target.closest("[data-go]"); if (go) location.hash = go.dataset.go; });
 $("to-rec").addEventListener("click", () => { location.hash = "#/s/" + state.drug.id + "/recovery"; });
 $("r-next").addEventListener("click", () => {
