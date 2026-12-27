@@ -7,7 +7,7 @@ A page joins the map once index.html, projects.html or research.html links to it
 Unlinked pages are never suggested. Hand-made pairs in tools/related-links.json always win.
 Needs macOS (built-in sentence embedding), numpy and scikit-learn.
 """
-import html, json, re, subprocess, sys
+import hashlib, html, json, re, subprocess, sys
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +16,6 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 ROOT = Path(__file__).resolve().parent.parent
 MIN_SCORE = 0.25   # below this, pages count as unrelated
 NEIGHBOURS = 3
-TAG = '<script src="related.js" defer></script>'
 
 
 def read(slug):
@@ -107,10 +106,20 @@ for p in pages:
     if date:
         month, rest = clean(date.group(1)).split(" ", 1)
         out[p]["date"] = f"{month[:3]} {rest}"
-    if TAG not in markup:
-        (ROOT / f"{p}.html").write_text(markup.replace("</body>", f"{TAG}\n</body>"))
 
 (ROOT / "related.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+
+# The server lets browsers keep files for a week, so each change gets a new address.
+version = lambda *names: hashlib.sha1(b"".join((ROOT / n).read_bytes() for n in names)).hexdigest()[:8]
+css, js = version("site.css"), version("related.js", "related.json")
+for p in pages:
+    old = read(p)
+    new = re.sub(r'href="site\.css[^"]*"', f'href="site.css?v={css}"', old)
+    if 'src="related.js' not in new:
+        new = new.replace("</body>", '<script src="related.js" defer></script>\n</body>')
+    new = re.sub(r'src="related\.js[^"]*"', f'src="related.js?v={js}"', new)
+    if new != old:
+        (ROOT / f"{p}.html").write_text(new)
 for p in pages:
     via = f"  → {out[p]['beyond'][1]}" if out[p]["beyond"] else ""
     print(f"{p:26} {', '.join(near[p])}{via}")

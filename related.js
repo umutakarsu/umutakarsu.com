@@ -1,8 +1,9 @@
 // "Related articles": a small map of nearby pages. Hovering a node shows what it is.
 // Data comes from related.json, which tools/build_related.py writes.
 (async () => {
+  const version = new URL(document.currentScript.src).search; // same ?v= for the data
   const slug = location.pathname.split("/").pop().replace(/\.html$/, "");
-  const res = await fetch("related.json");
+  const res = await fetch("related.json" + version);
   if (!res.ok) return;
   const pages = await res.json();
   const page = pages[slug];
