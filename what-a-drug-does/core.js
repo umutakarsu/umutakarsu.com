@@ -28,7 +28,7 @@ const MIND_AFTER = [
 const ALSO = {
   nicotine: "It also releases noradrenaline (norepinephrine) and adrenaline, which is why heart rate and blood pressure rise with every cigarette.",
   alcohol: "It also raises dopamine and the body's own opioids. At higher amounts it shuts down the parts of the brain that lay down memories, which is what a blackout is.",
-  benzos: "They act almost only on the brake system. That is why they calm without much of a high, and why they are so dangerous alongside alcohol or opioids.",
+  benzos: "They act almost only on the brake system. They give less of a high than most drugs here, but they can still be misused and become addictive, and they are dangerous alongside alcohol or opioids.",
   gabapentinoids: "Despite the name, they do not act on the GABA brake system directly.",
   inhalants: "While they are being breathed they also starve the brain of oxygen, which adds to the damage.",
   heroin: "The same receptors slow the brainstem centres that drive breathing and shrink the pupils to pinpoints.",
@@ -48,17 +48,17 @@ const ALSO = {
 /* What long use does: first as it is lived, then as it happens in the brain. */
 const TIME = {
   nicotine: ["At first a cigarette adds something. After a while it only takes away the discomfort of not having one. The gaps between cigarettes get shorter and the day gets organised around them.",
-    "The brain grows extra docking sites for nicotine and turns down its response to everyday rewards. Empty docking sites are what craving feels like."],
+    "The brain grows extra docking sites for nicotine. Craving rises as those sites empty, and without nicotine everyday rewards feel flatter for a while."],
   alcohol: ["The same amount stops working, so more is poured. Sleep gets worse, mornings turn shaky and anxious, and a drink becomes the thing that steadies them.",
     "To work against a constant brake, the brain turns its own brake down and its accelerator up. When the alcohol wears off, that leaves it over-excited: shaking, anxiety and, in severe cases, seizures."],
-  benzos: ["The dose that once brought calm stops being enough. Between doses the anxiety or sleeplessness comes back stronger than it was before the medicine was started.",
-    "The brake receivers respond less and less, both to the medicine and to the brain's own brake signal. The brain has come to rely on the drug for ordinary calm."],
+  benzos: ["The dose that once brought calm stops being enough. Between doses the anxiety or sleeplessness can come back stronger than it was before the medicine was started.",
+    "The brain adapts to the medicine, in ways that are not fully understood, and comes to rely on it for ordinary calm."],
   ghb: ["Because it wears off in a few hours, some people end up taking it every few hours, day and night, simply to hold off the shaking and anxiety that follow.",
     "The brake system it switches on becomes less responsive. Without the drug the brain is left with too little braking, and withdrawal can be severe."],
-  gabapentinoids: ["The pleasant, floating effect fades within days, so the amount creeps up, often far beyond what was prescribed.",
-    "Cells push back by trying to release more signal. If the medicine is stopped suddenly, that extra push is unopposed and the brain becomes over-active."],
-  inhalants: ["Use becomes daily. Thinking slows, memory slips, hands shake and balance worsens, sometimes within months.",
-    "Solvents strip away the insulation around nerve fibres, so messages travel slowly or not at all. This damage is physical, not only chemical."],
+  gabapentinoids: ["In people who take them for the effect, it fades fast and the amount creeps up, often far beyond what was prescribed. Most people who take them as prescribed do not do this.",
+    "The brain adapts to the medicine; how is not well understood. If it is stopped suddenly the brain can become over-active."],
+  inhalants: ["Most people stop; for some, use becomes daily. With long, heavy use thinking slows, memory slips, hands shake and balance worsens.",
+    "With long, heavy use, solvents can strip away the insulation around nerve fibres, so messages travel slowly or not at all. This damage is physical, not only chemical."],
   heroin: ["The warmth fades and what replaces it is need. Within weeks the day becomes a cycle of avoiding withdrawal: using not to feel good, but to stop feeling terrible.",
     "The receivers the drug uses respond less and less, so more is needed. Without the drug, the body's alarm system overshoots: pain, anxiety and stress run unchecked."],
   fentanyl: ["It wears off quickly, so it is used many times a day, and the amount needed climbs fast. Missing a dose brings on sickness within hours.",
@@ -113,13 +113,18 @@ const BRAIN_REC = {
     "Brake and accelerator approach their old balance. Sleep is usually the last thing to settle.",
     "For many people the balance is largely restored.",
     "For many people the balance is largely restored and stable."],
+  solvent: ["No distinct withdrawal illness has been described. Irritability, anxiety and craving are reported.",
+    "Mood and sleep even out. What the brain is doing at this point has not been well studied.",
+    "Some thinking and coordination return as the brain repairs itself.",
+    "Improvement can continue. After long, heavy use some damage to nerve insulation can be permanent.",
+    "Improvement can continue. After long, heavy use some damage to nerve insulation can be permanent."],
   psychedelic: ["Tolerance from the last dose is still present; animal studies suggest the receivers have turned themselves down.", "Tolerance has faded.",
     "Nothing further is changing.", "Nothing further is changing.", "Nothing further is changing."],
   antagonist: ["The drug has gone. Craving, anxiety and poor sleep are reported; what the brain is doing at this point is not well studied.",
     "Mood and sleep settle. What is happening in the brain has not been well studied.",
     "Signalling is close to normal. Any lasting problems now come from physical damage, to the bladder or the nerves, which heals more slowly.",
     "Signalling is normal.", "Signalling is normal."],
-  dampen: ["Cells that were pushing hard to release their signal are suddenly unopposed, so the brain is over-active.",
+  dampen: ["The brain had adapted to the medicine and is now without it, so it is over-active. How this works is not well understood.",
     "Release settles back toward normal.", "Signalling is normal.", "Signalling is normal.", "Signalling is normal."],
 };
 /* Where the research says something specific about one substance. */
@@ -127,10 +132,13 @@ const BRAIN_REC_OWN = {
   meth: { 2: "Repair is slower here, because cells were damaged and not only adapted. Stores of signal are refilling and the lost clean-up doors are starting to regrow.",
           3: "In a brain-scan study of people who had used heavily, the lost clean-up doors had partly grown back after 12 to 17 months without the drug.",
           4: "Brain scans show the reward system recovering substantially over one to two years. Recovery is real, but it is not always total: in that research, memory and coordination improved more slowly than the scans did." },
-  nicotine: { 2: "In brain scans, the extra docking sites for nicotine had returned to a non-smoker's level after about six to twelve weeks." },
+  nicotine: { 0: "The extra docking sites are still there and now sit empty, which is why the first days are so restless.",
+              1: "The extra docking sites are still there. They begin to fall back over the coming weeks.",
+              2: "In one small brain-scan study, the extra docking sites for nicotine had returned to a non-smoker's level after about six to twelve weeks." },
   cannabis: { 2: "In a small brain-scan study of men who smoked daily, these docking sites were back to normal in most brain regions after about four weeks without cannabis." },
 };
 function brainFamily(d) {
+  if (d.id === "inhalants") return "solvent";
   if (d.kind === "antagonist" || d.kind === "dampen") return d.kind;
   if (d.kind === "potentiate" || d.nt === "GABA") return "sedative";
   if (d.kind === "agonist") return "psychedelic";
@@ -161,7 +169,7 @@ const WHY_HARD = [
 /* The body's side at two years, by group. */
 const BODY_TWO = [
   "The brain's response to nicotine has long since reset. The body is still repairing itself: the extra risk of heart disease keeps falling for years.",
-  "Brake and accelerator are in a stable balance. Thinking, memory and sleep have usually recovered as far as they will. After very heavy, long use some damage can remain.",
+  "Brake and accelerator are in a stable balance. Thinking, memory and sleep have usually recovered a great deal, and some improvement can continue. After very heavy, long use some damage can remain.",
   "For most people ordinary pleasures register again. Anyone no longer taking an opioid has lost their tolerance, which is exactly why returning to an old amount is so dangerous.",
   "The reward system has done most of its rebuilding. After very heavy use some changes can persist, but mood, sleep and concentration are close to the person's own normal.",
   "Nothing measurable remains for most people.",
@@ -180,8 +188,8 @@ const DRUGS = [
     gist: "Nicotine presses the brain's reward button, lightly, dozens of times a day.",
     brain: ["Nicotine reaches the brain within seconds of a puff. It attaches to the cells that send the reward signal and pushes them to fire.", "Each cigarette gives a small, fast pulse of reward, over and over."],
     person: ["A brief lift in alertness and calm, then a dip that the next cigarette relieves. Much of what feels like relief is the easing of withdrawal from the last one.", "Smoke damages the heart, blood vessels and lungs and is a leading cause of cancer."],
-    course: ["The brain grows extra docking sites for nicotine, and its response to everything else flattens.", "Without nicotine those sites sit empty. That is felt as irritability, restlessness and craving, often within hours."],
-    rec: ["The first three days are usually the worst: irritability, anxiety, poor concentration, and urges that come in waves and pass within minutes.", "Sleep, mood and appetite are unsettled. Urges are less frequent but can still be sharp, especially in the moments once tied to smoking.", "In brain scans, the extra docking sites had returned to a non-smoker's level after about six to twelve weeks. Physical symptoms are gone; habits and triggers remain.", "Cravings are occasional and brief. Risk to the heart and lungs keeps falling the longer you stay stopped."] },
+    course: ["The brain grows extra docking sites for nicotine. Without nicotine, everyday rewards feel flatter for a while.", "Without nicotine those sites sit empty. That is felt as irritability, restlessness and craving, often within hours."],
+    rec: ["The first three days are usually the worst: irritability, anxiety, poor concentration, and urges that come in waves and pass within minutes.", "Sleep, mood and appetite are unsettled. Urges are less frequent but can still be sharp, especially in the moments once tied to smoking.", "In one small brain-scan study, the extra docking sites had returned to a non-smoker's level after about six to twelve weeks. Physical symptoms have mostly gone; habits and triggers remain.", "Cravings are occasional and brief. Risk to the heart and lungs keeps falling the longer you stay stopped."] },
 
   { id: "alcohol", g: 1, name: "Alcohol", sub: "beer, wine, spirits", nt: "GABA", kind: "potentiate", power: 1.6, h: [0, .3, .65, .9],
     gist: "Alcohol leans on the brain's brake and eases off its accelerator.",
@@ -197,29 +205,29 @@ const DRUGS = [
     person: ["Calm, drowsiness, relaxed muscles, relief from panic. Also slowed reactions and gaps in memory.", "Mixed with alcohol or opioids they can slow breathing dangerously."],
     course: ["With weeks of regular use the brain responds less, so the same dose stops working as well.", "The brain now depends on the drug to keep its normal amount of braking."],
     rec: ["As the drug leaves, the weakened brake is exposed: rebound anxiety, insomnia, tremor, a racing heart.", "With a slow reduction, symptoms come in waves: anxiety, broken sleep, sensitivity to light and noise, a feeling of unreality.", "For most people the waves get shorter and further apart as the brake recovers. For some they continue for many months.", "Sleep and anxiety usually settle to where they would have been without the drug. The original anxiety may still need its own treatment."],
-    warn: "Never stop suddenly after long use: abrupt withdrawal can cause seizures. Doses should be lowered gradually with a doctor." },
+    warn: "Never stop suddenly after more than a few weeks of regular use: abrupt withdrawal can cause seizures. Doses should be lowered gradually with a doctor." },
 
   { id: "ghb", g: 1, name: "GHB", sub: "also GBL", nt: "GABA", kind: "agonist", power: 1, h: [0, .3, .7, .95],
     gist: "GHB switches the brain's brake on directly.",
     brain: ["GHB lands on the same spots as the brain's brake signal and switches them on by itself, without the brain sending anything."],
     person: ["Euphoria and sociability, then sudden deep sedation.", "The gap between an amount that gives a high and an amount that stops breathing is small, and smaller still with alcohol."],
-    course: ["It wears off within hours, which pulls some people into taking it around the clock.", "Dependence can then develop within weeks."],
-    rec: ["Withdrawal begins within hours of the last dose: anxiety, tremor, sweating, no sleep. It can escalate quickly to confusion, hallucinations and seizures.", "After medically managed withdrawal, anxiety, low mood and broken sleep usually continue for some weeks.", "Sleep and mood steady. Craving is tied closely to the settings where it was used.", "Most people feel like themselves again."],
+    course: ["It wears off within hours, which pulls some people into taking it around the clock.", "Dependence can then develop within a few months, sometimes faster."],
+    rec: ["Withdrawal begins within hours of the last dose: anxiety, tremor, sweating, no sleep. It can escalate quickly to confusion, hallucinations and seizures.", "After medically managed withdrawal, anxiety, low mood and broken sleep usually continue for some weeks.", "Sleep and mood steady. Craving is tied closely to the settings where it was used.", "Those who stay off it usually feel like themselves again, but relapse in the first months is common."],
     warn: "Withdrawal after round-the-clock use is a medical emergency and needs hospital care." },
 
   { id: "gabapentinoids", g: 1, name: "Pregabalin and gabapentin", sub: "Lyrica, Neurontin", nt: "glutamate", kind: "dampen", power: 1, h: [0, .4, .85, 1],
     gist: "These medicines turn down how loudly brain cells speak.",
     brain: ["They sit at the point where a cell releases its signal and make it release less, quieting circuits that are over-active."],
     person: ["At prescribed doses: relief from nerve pain, seizures or anxiety. In large amounts: a drunken, floating calm.", "Combined with opioids they add to the slowing of breathing."],
-    course: ["The pleasant effects fade quickly with repeated use, and amounts climb well beyond what is prescribed.", "The brain compensates by pushing its signals back up."],
-    rec: ["Without the drug the compensation is exposed: anxiety, sweating, nausea, pain and no sleep.", "Symptoms ease over one to several weeks with a gradual reduction. Sleep and anxiety are the slowest to settle.", "Signalling returns to normal. Whatever the medicine was treating may need another plan.", "No lasting changes are expected for most people."],
-    warn: "Do not stop suddenly after long or high-dose use: seizures have been reported. Reduce gradually with a doctor." },
+    course: ["In people who take them for the effect, the pleasant effects fade quickly and amounts climb well beyond what is prescribed.", "The brain adapts to the medicine; how is not well understood."],
+    rec: ["Without the drug the compensation is exposed: anxiety, sweating, nausea, pain and no sleep.", "Symptoms usually ease over one to several weeks with a gradual reduction; for some it takes longer. Sleep and anxiety are the slowest to settle.", "Signalling returns to normal. Whatever the medicine was treating may need another plan.", "No lasting changes are expected for most people."],
+    warn: "Do not stop suddenly: seizures have been reported. Reduce gradually with a doctor." },
 
   { id: "inhalants", g: 1, name: "Inhalants", sub: "glue, solvents, lighter gas", nt: "GABA", kind: "potentiate", power: 1.5, h: [.05, .25, .5, .7],
-    gist: "Solvent fumes act like a fast, crude dose of alcohol, and they wear away the brain's wiring.",
+    gist: "Solvent fumes act like a fast, crude dose of alcohol, and with long, heavy use they can wear away the brain's wiring.",
     brain: ["Solvents soak into the fatty coating of brain cells. They strengthen the brake, weaken the accelerator and set off the reward signal, as alcohol does but within seconds."],
     person: ["A brief rush of dizziness and euphoria, then slurred speech and stupor.", "The heart's rhythm can fail without warning, even the first time."],
-    course: ["Repeated use strips the insulation from nerve fibres, slowing thinking, movement and memory.", "Use often begins young and becomes daily."],
+    course: ["Long, heavy use can strip the insulation from nerve fibres, slowing thinking, movement and memory.", "Use often begins young. Most stop; for some it becomes daily."],
     rec: ["Headache, nausea, irritability, poor sleep and craving.", "Mood and sleep slowly even out. Problems with attention and memory become easier to notice once the fog lifts.", "Some thinking and coordination return as the brain repairs itself. Recovery is slower after years of heavy use.", "Many people keep improving. Damage to nerve insulation can be partly permanent."] },
 
   { id: "heroin", g: 2, name: "Heroin", sub: "an opioid", nt: "dopamine", kind: "drive", power: 2.4, h: [0, .2, .5, .85],
