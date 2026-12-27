@@ -32,17 +32,17 @@ const ALSO = {
   gabapentinoids: "Despite the name, they do not act on the GABA brake system directly.",
   inhalants: "While they are being breathed they also starve the brain of oxygen, which adds to the damage.",
   heroin: "The same receptors slow the brainstem centres that drive breathing and shrink the pupils to pinpoints.",
-  fentanyl: "It can also stiffen the muscles of the chest within seconds, which makes breathing harder still.",
-  rxopioids: "Tramadol also raises serotonin and noradrenaline (norepinephrine), which is why large amounts can cause seizures.",
-  kratom: "Its compounds also act on the noradrenaline and serotonin systems, which explains the stimulant feel of small amounts.",
+  fentanyl: "Taken fast, it can also stiffen the muscles of the chest within a minute or two, which may make breathing harder still.",
+  rxopioids: "Tramadol also raises serotonin and noradrenaline (norepinephrine). It can cause seizures, even at prescribed amounts, and is risky combined with some antidepressants.",
+  kratom: "Its compounds also bind noradrenaline and serotonin receivers, which may explain the stimulant feel people report from small amounts.",
   cocaine: "It also blocks the clean-up of noradrenaline (norepinephrine) and serotonin. The noradrenaline is what races the heart and narrows the blood vessels.",
   meth: "It also floods noradrenaline (norepinephrine), which drives the racing heart, the high blood pressure and the days without sleep.",
   rxstim: "They raise noradrenaline (norepinephrine) as much as dopamine. That is where the focus comes from, and the fast pulse.",
   mdma: "It also releases noradrenaline (norepinephrine) and the bonding hormone oxytocin, which add the energy and the feeling of closeness.",
   cathinones: "They also raise noradrenaline (norepinephrine) and serotonin, which adds the racing heart and the overheating.",
-  cannabis: "CBD, another compound in the plant, does not produce a high and partly opposes THC.",
+  cannabis: "CBD, another compound in the plant, does not produce a high. Whether it softens the effects of THC is unproven.",
   lsd: "It also acts on dopamine receivers and on several other serotonin receivers.",
-  ketamine: "Two more things happen. Because ketamine also blocks receivers on the brain's brake cells, the go signal (glutamate) surges elsewhere in the brain; that rebound is thought to be why small medical doses can lift depression. And it raises noradrenaline (norepinephrine) and dopamine, which is why heart rate and blood pressure go up, unlike with most anaesthetics.",
+  ketamine: "One leading idea is that ketamine blocks receivers on the brain's brake cells, so the go signal (glutamate) briefly surges, and that this is why small medical doses can lift depression. It also slows the clean-up of noradrenaline (norepinephrine), so heart rate and blood pressure rise, unlike with most anaesthetics.",
 };
 
 /* What long use does: first as it is lived, then as it happens in the brain. */
@@ -60,9 +60,9 @@ const TIME = {
   inhalants: ["Use becomes daily. Thinking slows, memory slips, hands shake and balance worsens, sometimes within months.",
     "Solvents strip away the insulation around nerve fibres, so messages travel slowly or not at all. This damage is physical, not only chemical."],
   heroin: ["The warmth fades and what replaces it is need. Within weeks the day becomes a cycle of avoiding withdrawal: using not to feel good, but to stop feeling terrible.",
-    "The brain's own painkiller system shuts down, because the drug is doing its job for it. Its receivers respond less, so more is needed, and without it pain, anxiety and stress run unchecked."],
+    "The receivers the drug uses respond less and less, so more is needed. Without the drug, the body's alarm system overshoots: pain, anxiety and stress run unchecked."],
   fentanyl: ["It wears off quickly, so it is used many times a day, and the amount needed climbs fast. Missing a dose brings on sickness within hours.",
-    "The same shutdown of the body's own painkiller system as with heroin, but faster and deeper, because the drug is so much stronger."],
+    "The same adaptation as with heroin, driven by very frequent dosing."],
   rxopioids: ["A prescription that once lasted a month runs out early. Pain returns sooner between doses and feels sharper than before.",
     "The body's own painkiller system turns itself down and its receivers respond less. Long use can even leave the body more sensitive to pain."],
   kratom: ["Daily use creeps up, and skipping a day brings aches, restlessness and a low mood.",
@@ -78,15 +78,15 @@ const TIME = {
   cathinones: ["The high is brief, so it is taken again and again in one night. Paranoia and sleeplessness build with each session.",
     "The same wearing-down of the reward system as with cocaine and meth. Because batches differ, the effects are less predictable."],
   cannabis: ["A habit that began in the evenings spreads into the day. Motivation thins, memory gets patchy, and it takes more to feel the same.",
-    "The brain removes some of the docking sites THC uses, so its own fine-tuning system works less well. In a brain-scan study these sites had returned to normal after about four weeks without cannabis."],
+    "The brain removes some of the docking sites THC uses, so its own fine-tuning system works less well. In a small brain-scan study of men who smoked daily, these docking sites were back to normal in most brain regions after about four weeks without cannabis."],
   synthcann: ["The amount needed rises within days, and some people end up using every hour. Going without brings sweating, sickness and panic.",
     "The docking sites are switched fully on, far harder than cannabis can manage, and the brain pulls them back sharply in response."],
   lsd: ["Taking it again the next day does very little, so daily use is rare. People do not usually feel driven to take it.",
-    "The receivers it acts on turn themselves down within hours and recover within days. There is no withdrawal."],
+    "Tolerance builds within a day. Animal studies suggest the receivers turn themselves down. There is no withdrawal."],
   psilocybin: ["The same amount a day later has little effect, and people do not usually feel a pull to keep taking it.",
-    "The receivers turn themselves down after one use and recover within days. There is no withdrawal."],
+    "Tolerance builds after a single use. Animal studies suggest the receivers turn themselves down. There is no withdrawal."],
   ketamine: ["It takes more and more to get the same distance from the world. Bladder pain and needing the toilet constantly are common warnings, and memory gets patchy.",
-    "The brain raises its go signal to push past the blockade, so the drug does less. Ketamine and its breakdown products also damage the lining of the bladder."],
+    "The body adapts quickly, so the same amount does less; exactly how is not settled. Ketamine passing out in the urine is thought to inflame and scar the bladder, and the damage can reach the kidneys."],
   nitrous: ["One balloon becomes many. Tingling in the hands and feet, then numbness and unsteadiness, can appear after weeks of heavy use.",
     "The gas inactivates vitamin B12. Without it nerves cannot maintain their insulation, and the spinal cord itself can be damaged."],
 };
@@ -98,15 +98,25 @@ const BRAIN_REC = {
     "Receivers are slowly being rebuilt. The reward signal starts to answer to ordinary things again, unevenly.",
     "Most of the machinery is back. The brain still remembers the drug, and reminders can set off a sharp response.",
     "In brain scans much of the change has reversed. How completely varies with the drug and with how heavily it was used."],
+  opioid: ["The drug is gone, but the brain is still adjusted to it, which is why nothing feels good.",
+    "The body's alarm system, which overshot during withdrawal, is settling. Sleep, energy and mood lag behind.",
+    "Ordinary pleasures slowly begin to register again. How the brain's own painkiller system recovers in people has not been well measured.",
+    "Much has recovered. Craving can outlast the physical changes.",
+    "Much has recovered. How completely is not well measured for opioids, and craving can outlast the physical changes."],
+  cannabinoid: ["The drug is gone, but the reward system still answers weakly, which is why things feel flat.",
+    "The docking sites begin to return within days, but sleep and mood lag behind.",
+    "The docking sites are largely back.",
+    "Nothing further is known to be changing.",
+    "Nothing further is known to be changing."],
   sedative: ["The brain's brake is still turned down from months of having it pressed for it. With the drug gone there is too little braking, so everything runs too fast and too loud.",
     "The brake is being turned back up, unevenly. That is why calm and panic can alternate without warning.",
     "Brake and accelerator approach their old balance. Sleep is usually the last thing to settle.",
     "For many people the balance is largely restored.",
     "For many people the balance is largely restored and stable."],
-  psychedelic: ["The receivers that were held on have turned themselves down for a few days.", "The receivers are back to normal.",
+  psychedelic: ["Tolerance from the last dose is still present; animal studies suggest the receivers have turned themselves down.", "Tolerance has faded.",
     "Nothing further is changing.", "Nothing further is changing.", "Nothing further is changing."],
-  antagonist: ["The blockade is gone, and the go signal that was turned up to get past it is briefly too strong.",
-    "The go signal settles back toward its normal level.",
+  antagonist: ["The drug has gone. Craving, anxiety and poor sleep are reported; what the brain is doing at this point is not well studied.",
+    "Mood and sleep settle. What is happening in the brain has not been well studied.",
     "Signalling is close to normal. Any lasting problems now come from physical damage, to the bladder or the nerves, which heals more slowly.",
     "Signalling is normal.", "Signalling is normal."],
   dampen: ["Cells that were pushing hard to release their signal are suddenly unopposed, so the brain is over-active.",
@@ -118,12 +128,14 @@ const BRAIN_REC_OWN = {
           3: "In a brain-scan study of people who had used heavily, the lost clean-up doors had partly grown back after 12 to 17 months without the drug.",
           4: "Brain scans show the reward system recovering substantially over one to two years. Recovery is real, but it is not always total: in that research, memory and coordination improved more slowly than the scans did." },
   nicotine: { 2: "In brain scans, the extra docking sites for nicotine had returned to a non-smoker's level after about six to twelve weeks." },
-  cannabis: { 2: "In a brain-scan study, the docking sites THC uses had returned to normal after about four weeks without cannabis." },
+  cannabis: { 2: "In a small brain-scan study of men who smoked daily, these docking sites were back to normal in most brain regions after about four weeks without cannabis." },
 };
 function brainFamily(d) {
   if (d.kind === "antagonist" || d.kind === "dampen") return d.kind;
   if (d.kind === "potentiate" || d.nt === "GABA") return "sedative";
   if (d.kind === "agonist") return "psychedelic";
+  if (d.g === 2) return "opioid";
+  if (d.g === 4) return "cannabinoid";
   return "reward";
 }
 
@@ -150,17 +162,17 @@ const WHY_HARD = [
 const BODY_TWO = [
   "The brain's response to nicotine has long since reset. The body is still repairing itself: the extra risk of heart disease keeps falling for years.",
   "Brake and accelerator are in a stable balance. Thinking, memory and sleep have usually recovered as far as they will. After very heavy, long use some damage can remain.",
-  "The body's own painkiller system is working again and ordinary pleasures register. Tolerance is gone, which is exactly why returning to an old amount is so dangerous.",
+  "For most people ordinary pleasures register again. Anyone no longer taking an opioid has lost their tolerance, which is exactly why returning to an old amount is so dangerous.",
   "The reward system has done most of its rebuilding. After very heavy use some changes can persist, but mood, sleep and concentration are close to the person's own normal.",
   "Nothing measurable remains for most people.",
-  "No lasting changes are expected for most people.",
+  "For most people nothing lasting remains. After heavy ketamine or nitrous oxide use, bladder or nerve damage can persist.",
 ];
 /* The messenger shown in the picture, in plain words first. */
 const SIGNALS = {
   dopamine: "the reward and wanting signal (dopamine)", GABA: "the brake signal (GABA)",
   glutamate: "the go signal (glutamate)", serotonin: "a signal involved in mood and perception (serotonin)",
 };
-const OPIOID_WARN = "After any break, tolerance falls quickly. Returning to an earlier amount is a common cause of fatal overdose. Medicines such as buprenorphine and methadone ease withdrawal and lower the risk of death, and naloxone can reverse an overdose.";
+const OPIOID_WARN = "After any break, tolerance falls quickly. Returning to an earlier amount is a common cause of fatal overdose. Buprenorphine and methadone lower the risk of death for as long as they are taken, often for years; stopping them raises it again. Naloxone reverses an overdose but wears off in 30 to 90 minutes, so emergency services should still be called.";
 
 /* kind: how the drug acts in the picture. nt: the messenger shown. h: how far the cells have recovered at each stage (0 to 1). */
 const DRUGS = [
@@ -212,10 +224,10 @@ const DRUGS = [
 
   { id: "heroin", g: 2, name: "Heroin", sub: "an opioid", nt: "dopamine", kind: "drive", power: 2.4, h: [0, .2, .5, .85],
     gist: "Heroin switches off the cells that hold the reward system back, and the ones that keep you breathing.",
-    brain: ["In the brain heroin becomes morphine and takes over the body's own painkiller system. That silences the cells that normally keep the reward signal in check, so it pours out.", "The same system controls breathing, which slows."],
+    brain: ["In the brain heroin becomes morphine and takes over the body's own painkiller system. That quietens the cells that normally hold the reward signal back. In animals the signal rises; in people this is less clear, and the drug's direct effect matters too.", "The same system controls breathing, which slows."],
     person: ["A rush of warmth and relief from every kind of pain, then hours of drowsiness.", "Breathing slows. In overdose it stops."],
     course: ["The brain responds less and less, so more is needed, and the body comes to rely on the drug simply to feel normal.", "Use shifts from seeking pleasure to avoiding withdrawal."],
-    rec: ["Withdrawal begins within hours and peaks around the second or third day: aching, sweating, cramps, vomiting, no sleep, and dread. It feels unbearable, though it is rarely dangerous in itself.", "The physical illness fades within about a week. What follows is flatness, poor sleep, little energy and strong craving.", "Pleasure in ordinary things returns slowly as the reward system recovers. This is the stretch in which many people relapse.", "Mood and sleep are far steadier. Craving can still be woken by stress, places or people."],
+    rec: ["Withdrawal begins within hours and peaks around the second or third day: aching, sweating, cramps, vomiting, no sleep, and dread. It feels unbearable. It is seldom fatal, but severe vomiting and diarrhoea can dangerously dehydrate, and the main danger is overdose on returning to use.", "The physical illness fades within about a week. What follows is flatness, poor sleep, little energy and strong craving.", "Pleasure in ordinary things returns slowly as the reward system recovers. This is the stretch in which many people relapse.", "Mood and sleep are far steadier. Craving can still be woken by stress, places or people."],
     warn: OPIOID_WARN },
 
   { id: "fentanyl", g: 2, name: "Fentanyl", sub: "a synthetic opioid", nt: "dopamine", kind: "drive", power: 2.8, h: [0, .2, .5, .85],
@@ -223,15 +235,15 @@ const DRUGS = [
     brain: ["Fentanyl takes over the same painkiller system as heroin but is up to about fifty times stronger by weight, and it reaches the brain faster."],
     person: ["Intense, short-lived euphoria and sedation.", "So little is needed that a tiny difference in amount separates a high from stopped breathing. It is often present in other drugs without the person knowing."],
     course: ["The effect wears off quickly, so use becomes frequent and ever more is needed.", "Dependence can form within weeks."],
-    rec: ["Withdrawal comes on fast and hard: pain, cramps, vomiting, sweating, panic, no sleep.", "The worst passes within one to two weeks. Exhaustion, low mood, poor sleep and craving stay.", "The reward system slowly regains its response to ordinary pleasures. Support and medication make this stretch far safer.", "Life is steadier. Craving is less frequent but can return suddenly."],
+    rec: ["Withdrawal comes on fast and hard: pain, cramps, vomiting, sweating, panic, no sleep.", "The worst usually passes within one to two weeks, though fentanyl lingers in the body and withdrawal can drag on. Starting buprenorphine too soon can make it suddenly worse, so this needs medical guidance. Exhaustion, low mood, poor sleep and craving stay.", "The reward system slowly regains its response to ordinary pleasures. Support and medication make this stretch far safer.", "Life is steadier. Craving is less frequent but can return suddenly."],
     warn: OPIOID_WARN },
 
   { id: "rxopioids", g: 2, name: "Prescription opioids", sub: "oxycodone, tramadol, codeine", nt: "dopamine", kind: "drive", power: 2, h: [0, .25, .6, .9],
     gist: "Strong painkillers work on the same system as heroin.",
-    brain: ["Painkillers such as oxycodone, codeine and tramadol dull pain through the body's own painkiller system, and raise the reward signal by silencing the cells that hold it back."],
+    brain: ["Painkillers such as oxycodone, codeine and tramadol dull pain through the body's own painkiller system, and, at least in animal studies, raise the reward signal by quietening the cells that hold it back."],
     person: ["Pain relief, calm and mild euphoria, with drowsiness, constipation and slowed breathing."],
     course: ["Taken for long enough, even as prescribed, the body adapts and needs the medicine to feel normal.", "Some people begin taking more than prescribed, or move on to stronger opioids."],
-    rec: ["Flu-like withdrawal: aches, sweating, stomach cramps, restlessness, no sleep. It is milder with a gradual reduction.", "Physical symptoms settle within one to two weeks. Low mood, tiredness and the original pain can feel worse for a while.", "Energy and mood recover. Pain often becomes easier to manage once the system resets.", "Most people feel well. The risk is a return to use under stress or after an injury."],
+    rec: ["Flu-like withdrawal: aches, sweating, stomach cramps, restlessness, no sleep. Never stop suddenly; a gradual reduction planned with the prescriber is safer and milder.", "Physical symptoms settle within one to two weeks. Low mood, tiredness and the original pain can feel worse for a while.", "Energy and mood recover. Pain usually does not get worse in the long run and may improve, though the evidence for that is weak.", "Most people feel well. The risk is a return to use under stress or after an injury."],
     warn: OPIOID_WARN },
 
   { id: "kratom", g: 2, name: "Kratom", sub: "leaf, powder, capsules", nt: "dopamine", kind: "drive", power: 1.5, h: [.05, .4, .85, 1],
@@ -239,7 +251,8 @@ const DRUGS = [
     brain: ["Compounds in the kratom leaf partly switch on the same system that opioid painkillers use. In small amounts it also behaves like a mild stimulant."],
     person: ["Small amounts bring energy and talkativeness; larger amounts bring pain relief and sedation. Nausea and constipation are common."],
     course: ["Daily use leads to needing more and to an opioid-like dependence, usually milder than with heroin or painkillers."],
-    rec: ["Aches, a runny nose, restlessness, irritability and poor sleep, like a mild opioid withdrawal.", "Physical symptoms usually clear within a week or so. Low mood and craving can last longer.", "Mood and energy return to normal.", "No lasting changes are expected for most people."] },
+    rec: ["Aches, a runny nose, restlessness, irritability and poor sleep, like a mild opioid withdrawal.", "Physical symptoms usually clear within a week or so. Low mood and craving can last longer.", "Mood and energy return to normal.", "Long-term effects have hardly been studied."],
+    warn: "Kratom has been linked to liver injury and seizures. Concentrated \u20187-OH\u2019 products are far stronger than the leaf and behave like a strong opioid." },
 
   { id: "cocaine", g: 3, name: "Cocaine", sub: "powder and crack", nt: "dopamine", kind: "block", power: 1, h: [0, .2, .5, .85],
     gist: "Cocaine jams the brain's clean-up, so the reward signal piles up.",
@@ -279,15 +292,15 @@ const DRUGS = [
   { id: "cannabis", g: 4, name: "Cannabis", sub: "marijuana, hashish", nt: "dopamine", kind: "drive", power: 1.4, h: [.1, .55, .95, 1],
     gist: "Cannabis loosens the brain's fine-tuning, and the reward signal rises a little.",
     brain: ["The brain has its own cannabis-like chemicals that fine-tune how strongly cells talk. THC swamps that system.", "One result is that the cells holding the reward system back go quiet, so the reward signal rises modestly."],
-    person: ["Relaxation, an altered sense of time, heightened senses and appetite.", "Also slower reactions, weaker short-term memory and, in some people, anxiety or paranoia."],
-    course: ["With daily use the brain removes some of the docking sites THC uses. The effect weakens, more is needed, and motivation and memory can dull.", "A minority of regular users become dependent; the risk is higher when use starts young."],
-    rec: ["Irritability, restlessness, poor appetite and trouble falling asleep.", "Sleep is the hardest part: broken nights and vivid, strange dreams. Mood swings and craving peak in the first week and ease over the next two or three.", "In a brain-scan study, the docking sites had returned to normal after about four weeks without cannabis. Memory and motivation sharpen.", "For most people nothing lasting remains. Heavy use that began in adolescence may leave subtler effects."] },
+    person: ["Relaxation, an altered sense of time, heightened senses and appetite.", "Also slower reactions, weaker short-term memory and, in some people, anxiety or paranoia.", "High doses can trigger a short psychotic episode in some people."],
+    course: ["With daily use the brain removes some of the docking sites THC uses. The effect weakens, more is needed, and motivation and memory can dull.", "Roughly one in four users, and about one in three who use weekly or daily, develop a problem with it; the risk is higher when use starts young."],
+    rec: ["Irritability, restlessness, poor appetite and trouble falling asleep.", "Sleep is the hardest part: broken nights and vivid, strange dreams. Mood swings and craving peak in the first week and ease over the next two or three.", "In a small brain-scan study of men who smoked daily, these docking sites were back to normal in most brain regions after about four weeks without cannabis. Memory and motivation sharpen.", "For most people nothing lasting remains. Heavy use that began in adolescence may leave subtler effects."] },
 
   { id: "synthcann", g: 4, name: "Synthetic cannabinoids", sub: "Spice, K2, bonzai", nt: "dopamine", kind: "drive", power: 2.2, h: [0, .3, .7, .95],
     gist: "These hit the same system as cannabis, many times harder.",
-    brain: ["Laboratory-made chemicals sprayed onto plant material. They use the same docking sites as THC but switch them fully on.", "Each batch contains different compounds."],
-    person: ["Sometimes a cannabis-like high. Often a racing heart, vomiting, panic, seizures or hours of psychosis.", "Kidney injury and deaths have been reported."],
-    course: ["More is needed very quickly, and use can become hourly.", "Dependence is stronger and withdrawal harsher than with cannabis."],
+    brain: ["Laboratory-made chemicals sprayed onto plant material. They use the same docking sites as THC but switch them fully on.", "The compounds and their strength vary from batch to batch."],
+    person: ["Sometimes a cannabis-like high. Often a racing heart, vomiting or panic; sometimes seizures or hours of psychosis.", "Kidney injury and deaths have been reported."],
+    course: ["More is needed very quickly, and use can become hourly.", "Case reports describe stronger dependence and harsher withdrawal than with cannabis."],
     rec: ["Anxiety, sweating, nausea, no sleep and strong craving. Seizures or psychotic symptoms are possible.", "Mood swings, poor sleep and craving continue for several weeks.", "The brain's own system and mood recover, and thinking clears.", "Most people recover. Some who experienced psychosis need longer treatment."] },
 
   { id: "lsd", g: 5, name: "LSD", sub: "acid", nt: "serotonin", kind: "agonist", power: 1, h: [.6, 1, 1, 1], after: true,
@@ -315,8 +328,8 @@ const DRUGS = [
     gist: "Laughing gas briefly blocks the brain's go signal, and heavy use starves the nerves.",
     brain: ["The gas blocks receivers for the brain's go signal and sets off the body's own painkillers. The effect lasts a minute or two."],
     person: ["Brief euphoria, laughter and dizziness.", "Breathed straight from a canister or in a closed space, it can starve the brain of oxygen."],
-    course: ["Heavy, repeated use destroys the body's vitamin B12, which nerves need to keep their insulation.", "Numbness, tingling and trouble walking can follow."],
-    rec: ["There is little withdrawal. Craving and low mood are possible after heavy use.", "With treatment and vitamin B12, numbness and weakness often begin to improve.", "Nerves repair slowly. Walking and sensation continue to recover.", "Recovery can be complete if use stopped early. Some nerve damage is permanent."] },
+    course: ["Heavy, repeated use switches off the body's vitamin B12, even when blood levels look normal. Nerves need it to keep their insulation.", "Numbness, tingling and trouble walking can follow."],
+    rec: ["There is little withdrawal. Craving and low mood are possible after heavy use.", "With treatment and vitamin B12, numbness and weakness often begin to improve.", "Nerves repair slowly. Walking and sensation continue to recover.", "Many people recover, but some are left with lasting numbness or weakness."] },
 ];
 const BY_ID = Object.fromEntries(DRUGS.map((d) => [d.id, d]));
 

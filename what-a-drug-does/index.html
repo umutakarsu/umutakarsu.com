@@ -476,7 +476,8 @@ function showRec() {
   const slot = i <= 1 ? ["B", i] : i >= 3 ? ["C", i - 3] : null;
   $("r-voice-box").hidden = !slot || !quotes($("r-voice"), d, slot[0], slot[1]);
   $("r-body").textContent = i < 4 ? d.rec[i] : BODY_TWO[d.g];
-  $("r-brain").textContent = (BRAIN_REC_OWN[d.id] || {})[i] || BRAIN_REC[brainFamily(d)][i];
+  $("r-brain").textContent = ((BRAIN_REC_OWN[d.id] || {})[i] || BRAIN_REC[brainFamily(d)][i])
+    + (d.id === "synthcann" ? " This is borrowed from research on cannabis; recovery from these chemicals has not been studied in brain scans." : "");
   $("r-mind").textContent = named((d.after ? MIND_AFTER : MIND)[i], d);
   $("cv-rec").style.filter = `saturate(${(.45 + .55 * h).toFixed(2)}) brightness(${(.86 + .14 * h).toFixed(2)})`;   // the early stretch looks as drained as it feels
   $("r-next").textContent = i < last ? "Next: " + STAGES[i + 1].toLowerCase() : "Back to " + (/^[A-Z]{2,}/.test(d.name) ? d.name : d.name.toLowerCase());
