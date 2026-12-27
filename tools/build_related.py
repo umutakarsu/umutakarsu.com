@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild related.json (the "Related articles" map). Run after adding or editing a page:
+"""Rebuild related.json (the "Related things" map). Run after adding or editing a page:
 
     python3 tools/build_related.py
 

@@ -1,4 +1,4 @@
-// "Related articles": a small map of nearby pages. Hovering a node shows what it is.
+// "Related things": a small map of nearby pages. Hovering a node shows what it is.
 // Data comes from related.json, which tools/build_related.py writes.
 (async () => {
   const version = new URL(document.currentScript.src).search; // same ?v= for the data
@@ -106,7 +106,7 @@
   addEventListener("pageshow", (e) => { if (e.persisted) deal(); }); // back button
 
   const box = el("nav", "related");
-  box.setAttribute("aria-label", "Related articles");
-  box.append(el("h2", "", "Related articles"), map, note);
+  box.setAttribute("aria-label", "Related things");
+  box.append(el("h2", "", "Related things"), map, note);
   (document.querySelector("main, .container") || document.body).append(box);
 })();
