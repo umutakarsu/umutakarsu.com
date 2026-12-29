@@ -24,6 +24,7 @@
 
   h1 { font: 400 52px/1.06 var(--serif); letter-spacing: -0.022em; margin: 0 0 18px; }
   h2 { font: 400 28px/1.2 var(--serif); letter-spacing: -0.012em; margin: 48px 0 12px; }
+  h3 { margin: 0; font-size: inherit; font-weight: inherit; }
   p { margin: 0 0 16px; color: var(--soft); max-width: 34em; }
   .lead { font-size: 22px; line-height: 1.48; color: var(--ink); }
   a, .link { color: inherit; }
@@ -56,28 +57,81 @@
   #intro .btn { background: #fff; color: var(--ink); border-color: #fff; margin-top: 22px; padding: 15px 34px; }
   #intro small { display: block; margin-top: 18px; font-size: 14px; color: rgba(255, 255, 255, .66); }
 
-  /* two columns on wide screens: the picture stays in view while the text scrolls */
+  /* the first screen after the opening: text beside the picture */
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 72px; align-items: start;
            grid-template-areas: "top media" "rest media"; }
   .split > .top { grid-area: top; } .split > .rest { grid-area: rest; }
   .split > .media { grid-area: media; position: sticky; top: 28px; }
 
-  /* the picture */
-  .tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; background: #f4f2ea; overflow: hidden; margin-bottom: 14px; max-width: 100%; }
-  .tabs button { padding: 10px 18px; border: 0; border-right: 1px solid var(--line); background: none; cursor: pointer; white-space: nowrap;
-                 font: 500 15.5px/1.2 var(--sans); color: var(--muted); transition: background .2s ease, color .2s ease; }
-  .tabs button:last-child { border-right: 0; }
-  .tabs button:hover { color: var(--ink); }
-  .tabs button[aria-pressed="true"] { background: #e8e5d9; color: var(--ink); }
-  #stops { display: flex; } #stops button { flex: 1; padding: 10px 6px; white-space: normal; }
+  /* the picture: a 500 x 528 drawing seen through a window, so that its shape can follow the screen */
   .card { position: relative; border-radius: 16px; overflow: hidden; background: var(--card); }
-  .card canvas { display: block; width: 100%; aspect-ratio: 500 / 528; transition: filter 1.4s ease; }
-  .card .tag { position: absolute; left: 22px; bottom: 20px; color: rgba(255, 255, 255, .92); font: 500 12.5px/1 var(--sans);
+  .pics { position: relative; overflow: hidden; aspect-ratio: 500 / 375; }
+  .pics.labelled { aspect-ratio: 500 / 425; } .pics.whole { aspect-ratio: 500 / 528; }
+  .pics canvas { position: absolute; left: 0; top: 0; display: block; width: 100%; aspect-ratio: 500 / 528; transition: filter 1.4s ease; }
+  .lbl { position: absolute; transform: translateY(-50%); font: 400 13px/1.2 var(--sans); color: rgba(236, 244, 239, .78);
+         text-shadow: 0 1px 5px rgba(8, 14, 11, .95), 0 0 2px rgba(8, 14, 11, .8); white-space: nowrap; pointer-events: none; }
+  .lbl.note { font-size: 14.5px; color: rgba(236, 244, 239, .92); display: none; }
+  .leads { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
+  .leads line { stroke: rgba(236, 244, 239, .45); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .pics.labelled .lbl.note, .pics.labelled .leads { display: block; }
+  .card .tag { position: absolute; left: 22px; top: 20px; color: rgba(255, 255, 255, .92); font: 500 12.5px/1 var(--sans);
                letter-spacing: .16em; text-transform: uppercase; padding-top: 12px; }
   .card .tag::before { content: ""; position: absolute; left: 0; top: 0; width: 44px; height: 1.5px; background: rgba(255, 255, 255, .8); }
-  .caption { margin: 16px 0 0; font-size: 18px; line-height: 1.5; color: var(--ink); max-width: none; }
-  .key { display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 0; margin: 14px 0 0; list-style: none; font-size: 15px; color: var(--muted); }
-  .key i { display: inline-block; width: 9px; height: 9px; margin-right: 8px; }
+  .pics:not(.labelled)::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; pointer-events: none;      /* a little shade behind the legend */
+                                background: linear-gradient(rgba(8, 14, 11, 0), rgba(8, 14, 11, .5)); }
+  .key { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 2px 18px; padding: 0; margin: 0; list-style: none;
+         font-size: 13.5px; line-height: 1.3; color: rgba(236, 244, 239, .9); text-shadow: 0 1px 5px rgba(8, 14, 11, .95), 0 0 2px rgba(8, 14, 11, .8); pointer-events: none; }
+  .key i { display: inline-block; width: 8px; height: 8px; margin-right: 7px; }
+  .caption { margin: 14px 0 0; font-size: 17.5px; line-height: 1.5; color: var(--ink); max-width: none; }
+
+  /* one substance, one stage per screen */
+  #view .page { padding-bottom: 28px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+  .bar .back { margin-bottom: 0; }
+  .help-open { padding: 9px 16px; border: 1px solid var(--rule); border-radius: 10px; background: none; cursor: pointer;
+               font: 500 15.5px/1.2 var(--sans); color: var(--ink); transition: background .2s ease; }
+  .help-open:hover { background: var(--fill); }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 72px; align-items: start; }
+  .side { position: sticky; top: 24px; }
+  .name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin-bottom: 14px; }
+  .name h1 { margin: 0; } .name span { font-size: 17px; color: var(--muted); }
+  #s-head h2 { margin: 0 0 10px; font-size: 30px; }
+  #s-head .lead { margin-bottom: 0; }
+  #s-head .warn { margin: 20px 0 0; }
+  #s-body { padding-top: 22px; }
+  #s-body > :first-child { margin-top: 0; }
+  .lab { font: 500 15px/1.3 var(--sans); color: var(--muted); margin: 26px 0 6px; }
+  .inbrain { margin: 26px 0 0; padding: 16px 20px 4px; background: var(--fill); border-radius: 12px; max-width: 34em; }
+  .inbrain .lab { margin-top: 0; } .inbrain p { font-size: 17.5px; line-height: 1.58; }
+  .foot { display: flex; gap: 12px; position: sticky; bottom: 0; z-index: 3; margin-top: 12px; padding: 30px 0 22px;
+          background: linear-gradient(rgba(250, 249, 245, 0), var(--bg) 26px); }
+  .foot .btn { padding: 14px 28px; white-space: nowrap; }
+  .foot .btn.quiet { background: var(--bg); } .foot .btn.quiet:hover { background: var(--fill); }
+  .foot .tight { display: none; }
+  .in { animation: rise .5s cubic-bezier(.16, 1, .3, 1); }
+  .seep { animation: seep .8s ease; }
+  @keyframes seep { from { opacity: .3; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .in, .seep { animation: none; } }
+
+  /* the road: the two parts of the story, the line through them, and the names of the stops */
+  .road { margin-bottom: 14px; }
+  .tl-tabs { display: flex; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: #f4f2ea; overflow: hidden; }
+  .tl-tabs button { flex: 0 0 50%; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; white-space: nowrap; overflow: hidden;
+                    font: 500 15.5px/1.2 var(--sans); color: var(--muted); transition: background .25s ease, color .25s ease; }
+  .tl-tabs button + button { border-left: 1px solid var(--line); }
+  .tl-tabs button:hover { color: var(--ink); }
+  .tl-tabs button[aria-pressed="true"] { background: #e8e5d9; color: var(--ink); }
+  .tl-tabs button:focus-visible { outline-offset: -3px; }
+  .tl-curve svg { display: block; overflow: visible; }
+  .tl-curve text { font: 400 11.5px var(--sans); fill: var(--muted); }
+  .tl-curve [data-k], .tl-curve [data-g] { cursor: pointer; }
+  .tl-stops { position: relative; height: 46px; }
+  .tl-stops button { position: absolute; top: 0; height: 46px; padding: 5px 0 0; border: 0; background: none; cursor: pointer; text-align: center;
+                     display: flex; justify-content: center; align-items: flex-start;
+                     font: 400 13px/1.25 var(--sans); color: var(--muted); transition: color .2s ease; }
+  .tl-stops button:hover { color: var(--ink); }
+  .tl-stops button[aria-current="step"] { color: var(--ink); font-weight: 600; }
+  .tl-stops small { position: absolute; top: 7px; font: 400 11.5px/1.3 var(--sans); color: var(--muted); }
 
   /* chooser */
   .groups { columns: 2; column-gap: 72px; margin-top: 12px; }
@@ -89,34 +143,65 @@
   .row span { font-size: 15px; color: var(--muted); text-align: right; }
   .row:hover b { color: var(--accent); }
 
-  /* recovery */
+  /* words that need care, and help */
   .warn { border-left: 2px solid var(--warn); padding: 4px 0 4px 18px; margin: 24px 0 8px; color: var(--ink); max-width: 34em; }
   .warn b { display: block; color: var(--warn); font-weight: 500; font-size: 15px; margin-bottom: 4px; }
   h2.sub { font-size: 23px; margin: 30px 0 8px; }
-  figure.q { margin: 14px 0 26px; padding: 0 0 0 20px; border-left: 1.5px solid var(--rule); max-width: 34em; background: none; border-top: 0; border-bottom: 0; }
+  figure.q { margin: 22px 0 0; padding: 0 0 0 20px; border-left: 1.5px solid var(--rule); max-width: 34em; }
   figure.q blockquote { margin: 0; font: italic 400 21px/1.5 var(--serif); color: var(--ink); }
   figure.q figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--muted); }
   figure.q figcaption a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
   figure.q figcaption a:hover { color: var(--ink); }
-  .help { margin-top: 56px; padding-top: 30px; border-top: 1px solid var(--line); }
-  .help h2 { margin-top: 0; }
-  .help ul { margin: 0; padding: 0; list-style: none; max-width: 34em; }
-  .help li { padding: 10px 0; color: var(--soft); border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 18px; }
-  .help strong { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lab + figure.q { margin-top: 10px; }
   .fine { font-size: 14.5px; color: var(--muted); margin-top: 16px; }
-  svg.curve { display: block; width: 100%; max-width: 34em; height: auto; margin: 10px 0 4px; }
-  svg.curve text { font: 400 14px var(--sans); fill: var(--muted); }
+  #s-body .fine { margin-top: 26px; }
+  .help ul { margin: 0; padding: 0; list-style: none; max-width: 34em; }
+  .help li { border-top: 1px solid var(--line); }
+  .help li a { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 11px 0; color: var(--soft); text-decoration: none; }
+  .help li a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+  .help strong { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .help .help-h { font: 400 28px/1.2 var(--serif); letter-spacing: -0.012em; margin: 0 0 12px; }
+  div.help { margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--line); max-width: 34em; }
+  dialog.help { margin: auto; padding: 32px 34px 30px; border: 0; border-radius: 16px; background: var(--bg); color: var(--ink);
+                width: min(480px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); overflow: auto; }
+  dialog.help[open] { animation: rise .4s cubic-bezier(.16, 1, .3, 1); }
+  dialog.help::backdrop { background: rgba(20, 22, 18, .42); }
+  dialog.help .btn { width: 100%; margin-top: 22px; }
+  @media (prefers-reduced-motion: reduce) { dialog.help[open] { animation: none; } }
 
   @media (max-width: 900px) {
-    .page { padding: 20px 22px calc(64px + env(safe-area-inset-bottom)); }
+    :root { --gut: 22px; }
+    .page { padding: 20px var(--gut) calc(64px + env(safe-area-inset-bottom)); }
     h1 { font-size: 38px; } #intro h1 { font-size: 44px; } h2 { font-size: 25px; } .lead { font-size: 20.5px; }
     .split { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "media" "rest"; }
     .split > .media { position: static; margin: 22px 0 8px; }
-    .tabs { display: flex; } .tabs button { flex: 1; padding: 11px 6px; font-size: 14.5px; white-space: normal; }
     .groups { columns: 1; } .back { margin-bottom: 22px; }
     .actions .btn, #intro .btn { width: 100%; }
-    .help li { flex-direction: column; gap: 2px; }
+    .help li a { flex-direction: column; gap: 2px; }
+    /* a substance on a phone: name, road, headline, picture, text, with Back and Next always at the thumb */
+    #view .page { display: flex; flex-direction: column; min-height: 100dvh; max-width: 700px; padding-bottom: 0; }
+    .bar { margin-bottom: 12px; }
+    .stage { display: flex; flex-direction: column; align-items: stretch; flex: 1; }
+    .main, .side { display: contents; }
+    .name { order: 1; margin-bottom: 12px; } .name h1 { font-size: 34px; } .name span { font-size: 15.5px; }
+    .road { order: 2; margin-bottom: 4px; } .tl-stops button { font-size: 12.5px; letter-spacing: -.01em; }
+    #s-head { order: 3; margin-bottom: 18px; } #s-head h2 { font-size: 25px; margin-bottom: 8px; } #s-head .warn { margin-top: 16px; }
+    .media { order: 4; }
+    #s-body { order: 5; flex: 1; padding: 20px 0 28px; }
+    .foot { order: 6; z-index: 3; margin: 0 calc(-1 * var(--gut)); padding: 12px var(--gut) calc(14px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+    .foot .btn { flex: 1; min-width: 0; padding: 14px 10px; } .foot #s-back { flex: 0 0 88px; }
+    .pics { aspect-ratio: 500 / 310; }
+    .lbl { font-size: 12px; } .lbl.note { font-size: 12.5px; } .key { left: 12px; right: 12px; bottom: 9px; font-size: 12.5px; }
+    .caption { font-size: 17px; } .card { border-radius: 14px; }
+    figure.q blockquote { font-size: 19.5px; }
+    .help .help-h { font-size: 24px; }
+    dialog.help { margin: auto 0 0; width: 100%; max-height: 88dvh; border-radius: 22px 22px 0 0; padding: 26px 22px calc(22px + env(safe-area-inset-bottom)); }
   }
+  @media (max-width: 520px) { .foot .wide { display: none; } .foot .tight { display: inline; } }
+  @media (max-width: 380px) { .key { left: 9px; right: 9px; font-size: 11.5px; letter-spacing: -.01em; } }
+  @media (max-width: 350px) { :root { --gut: 16px; } .tl-stops button { font-size: 11px; } .lbl.note { font-size: 11px; } .key { font-size: 11px; } .tl-tabs button { font-size: 14px; } .name h1 { font-size: 30px; }
+                              .foot .btn { font-size: 15.5px; padding: 14px 6px; } .foot #s-back { flex-basis: 70px; } }
+  @media (min-width: 901px) and (max-height: 700px) { .pics { aspect-ratio: 500 / 320; } }
 </style>
 </head>
 <body>
@@ -141,7 +226,7 @@
         <h1>First, how brain cells talk</h1>
         <p class="lead">Everything you think and feel is brain cells passing messages to each other. One picture explains all of it.</p>
       </div>
-      <div class="media"><div class="card"><canvas id="cv-basics" role="img" aria-label="Two brain cells passing a signal across a gap"></canvas><span class="tag">A healthy brain</span></div></div>
+      <div class="media"><div class="card"><div class="pics whole labelled" id="pics-basics"><canvas id="cv-basics" role="img" aria-label="Two brain cells passing a signal across a gap"></canvas></div><span class="tag">A healthy brain</span></div></div>
       <div class="rest">
         <h2>Three things happen</h2>
         <p class="lead"><b>Send.</b> One cell releases a chemical signal, the bright dots, into the gap.</p>
@@ -174,73 +259,42 @@
   </div>
 </section>
 
+<!-- One substance. Eight stages, one per screen: before, with it, after months, then five stages of the time after stopping. -->
 <section class="screen" id="view">
   <div class="page">
-    <button class="back" id="view-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span id="view-back-label"></span></button>
-
-    <div class="split" id="use">
-      <div class="top">
-        <h1 id="v-name"></h1>
-        <p class="fine" id="v-sub" style="margin:-8px 0 22px;font-size:16px"></p>
-        <p class="lead" id="v-gist"></p>
-        <div id="v-brain"></div>
-        <p id="v-also"></p>
-      </div>
-      <div class="media">
-        <div class="tabs" id="seg"></div>
-        <div class="card"><canvas id="cv" role="img" aria-label="Two brain cells, shown with and without the drug"></canvas><span class="tag" id="tag"></span></div>
-        <p class="caption" id="cap" aria-live="polite"></p>
-        <ul class="key">
-          <li><i style="background:#8fdcbb;border-radius:50%"></i><span id="k-nt"></span></li>
-          <li><i style="background:#f2a955;transform:rotate(45deg)"></i><span id="k-drug"></span></li>
-        </ul>
-      </div>
-      <div class="rest">
-        <h2>What the person feels</h2><div id="v-person"></div>
-        <h2>What happens with time</h2>
-        <h2 class="sub" style="margin-top:14px">In everyday terms</h2><p class="lead" id="v-time-plain"></p>
-        <h2 class="sub">In the brain</h2><p id="v-time-brain" style="font-size:19px"></p>
-        <div id="v-hard-box"><h2>Why it is so hard to stop</h2><p id="v-hard" style="font-size:19px"></p></div>
-        <div id="v-words-box"><h2>In their own words</h2><div id="v-words"></div></div>
-        <svg class="curve" id="curve" viewBox="0 0 380 190" role="img" aria-label="Sketch of how far the drug pushes the brain from normal, and the swing back afterwards"></svg>
-        <p class="fine" style="margin-top:0">A sketch, not a measurement. Solid: the first time. Dotted: after months, when the push is smaller and the drop is the same.</p>
-        <div class="actions"><button class="btn" id="to-rec"></button><button class="btn quiet" data-go="#/choose">Look at another</button></div>
-      </div>
+    <div class="bar">
+      <button class="back" data-go="#/choose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>All drugs</button>
+      <button class="help-open" type="button" data-help>Get help</button>
     </div>
-
-    <div class="split" id="rec" hidden>
-      <div class="top">
-        <p class="fine" id="r-over" style="margin:0 0 10px;font-size:16px"></p>
-        <h1 id="r-name"></h1>
-        <p class="lead" id="r-lead"></p>
-        <p id="r-intro"></p>
-        <div class="warn" id="r-warn" hidden><b>Before stopping</b><span></span></div>
+    <div class="stage">
+      <div class="main">
+        <div class="name"><h1 id="v-name"></h1><span id="v-sub"></span></div>
+        <div id="s-head" aria-live="polite"></div>
+        <div id="s-body"></div>
+        <div class="foot"><button class="btn quiet" id="s-back" type="button">Back</button><button class="btn" id="s-next" type="button"></button></div>
       </div>
-      <div class="media">
-        <div class="tabs" id="stops"></div>
-        <div class="card"><canvas id="cv-rec" role="img" aria-label="The two brain cells at this point in recovery"></canvas><span class="tag" id="r-tag"></span></div>
-      </div>
-      <div class="rest" aria-live="polite">
-        <h2 class="sub" style="margin-top:8px">What it is like</h2><p class="lead" id="r-body"></p>
-        <h2 class="sub">In the brain</h2><p id="r-brain" style="font-size:19px"></p>
-        <h2 class="sub">In the mind</h2><p id="r-mind" style="font-size:19px"></p>
-        <div id="r-voice-box"><h2 class="sub">In their own words</h2><div id="r-voice"></div></div>
-        <div class="actions"><button class="btn" id="r-next"></button></div>
-        <p class="fine">Timelines vary a great deal from person to person.</p>
-        <div class="help">
-          <h2>Nobody has to do this alone</h2>
-          <p>Addiction is a treatable health condition. These lines are free to call, for yourself or for someone close to you.</p>
-          <ul>
-            <li><span>United States, SAMHSA National Helpline</span><strong>1-800-662-4357</strong></li>
-            <li><span>T&uuml;rkiye, Green Crescent line (YEDAM)</span><strong>115</strong></li>
-            <li><span>Elsewhere, by country</span><strong>findahelpline.com</strong></li>
-          </ul>
-          <div class="actions"><button class="btn quiet" data-go="#/choose">Look at another</button></div>
+      <div class="side">
+        <div class="road" id="road"></div>
+        <div class="media">
+          <div class="card"><div class="pics" id="pics"><canvas id="cv" role="img"></canvas>
+            <ul class="key" id="key">
+              <li><i style="background:#8fdcbb;border-radius:50%"></i><span id="k-nt"></span></li>
+              <li id="k-drug-li"><i style="background:#f2a955;transform:rotate(45deg)"></i><span id="k-drug"></span></li>
+            </ul>
+          </div></div>
+          <p class="caption" id="cap"></p>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<dialog class="help" id="help" aria-labelledby="help-title">
+  <h2 class="help-h" id="help-title">Nobody has to do this alone</h2>
+  <p>Addiction is a treatable health condition. These lines are free to call, for yourself or for someone close to you.</p>
+  <div id="help-lines"></div>
+  <button class="btn quiet" type="button" id="help-close">Close</button>
+</dialog>
 
 <script src="core.js"></script>
 <script src="voices.js"></script>
@@ -267,20 +321,29 @@ const MONTHS = {
   antagonist: "The brain sends more signal to get past the blockade. More drug is needed for the same effect.",
   dampen: "The brain pushes harder to release its signal. More drug is needed, and without it the signal overshoots.",
 };
+/* Free lines to call. Shown under every stage after stopping, and from "Get help" on every screen. */
+const HELP = [
+  ["United States, SAMHSA National Helpline", "1-800-662-4357", "tel:+18006624357"],
+  ["Türkiye, Green Crescent line (YEDAM)", "115", "tel:115"],
+  ["Elsewhere, by country", "findahelpline.com", "https://findahelpline.com"],
+];
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 /** Put the substance's own name where a sentence says "the drug". */
 function named(text, d) { const n = SHORT[d.id]; return text.replace(/The drug/g, cap(n)).replace(/the drug/g, n).replace(/More drug/g, "More").replace(/ of drug/g, ""); }
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
 /* ================================================================ drawing */
 const C = { signal: "#b4f0d6", glow: "rgba(130,230,190,.10)", drug: "#f2a955", drugGlow: "rgba(255,170,80,.16)", rim: "rgba(176,220,198,.78)",
-            haze: "rgba(150,205,178,.16)", part: "rgba(176,220,198,.5)", idle: "rgba(176,220,198,.42)", text: "rgba(236,244,239,.82)" };
+            haze: "rgba(150,205,178,.16)", part: "rgba(176,220,198,.5)", idle: "rgba(176,220,198,.42)" };
 const DPR = Math.min(window.devicePixelRatio || 1, 2);
-const FIT = .9, OFF_X = 25, OFF_Y = 44;                 // scale of the scene inside the 500 x 528 card, and its offset
-const at = (x, y) => [OFF_X + y * FIT, OFF_Y + (X1 - x) * FIT];                    // scene point -> card point
+const CARD_W = 500, CARD_H = 528;                       // the drawing's own space
+const FIT = .9, OFF_X = 25, OFF_Y = 44;                 // scale of the scene inside that space, and its offset
+const at = (x, y) => [OFF_X + y * FIT, OFF_Y + (X1 - x) * FIT];                    // scene point -> point in the drawing
 function prepare(cv) { cv.width = H * DPR; cv.height = (X1 - X0) * DPR; return cv.getContext("2d"); }
 
-function draw(ctx, sim, labels) {
+function draw(ctx, sim) {
   const diamond = (x, y, s, rot = .785) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillRect(-s, -s, 2 * s, 2 * s); ctx.restore(); };
   const drugAt = (x, y, s, rot) => { ctx.fillStyle = C.drugGlow; ctx.beginPath(); ctx.arc(x, y, s * 2.4, 0, 6.283); ctx.fill(); ctx.fillStyle = C.drug; diamond(x, y, s, rot); };
   const p = sim.p, cw = ctx.canvas.width, ch = ctx.canvas.height;
@@ -376,41 +439,46 @@ function draw(ctx, sim, labels) {
   ctx.globalCompositeOperation = "source-over";
   ctx.fillStyle = C.signal;
   for (const q of sim.particles) { ctx.beginPath(); ctx.arc(q.dx, q.dy, 3.3, 0, 6.283); ctx.fill(); }
-
-  // labels, upright, in the picture's own 500 x 528 space
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  ctx.fillStyle = C.text; ctx.strokeStyle = "rgba(236,244,239,.45)"; ctx.lineWidth = 1;
-  ctx.font = "500 12px -apple-system, 'Segoe UI', Roboto, Arial, sans-serif";
-  if ("letterSpacing" in ctx) ctx.letterSpacing = "1.6px";
-  ctx.textAlign = "left"; ctx.fillText("THIS CELL SENDS", 22, 34);
-  ctx.textAlign = "right"; ctx.fillText("THIS CELL RECEIVES", 478, 34);
-  if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
-  if (labels) {
-    const note = (text, tx, ty, align, x, y) => {           // a label with a thin line to the thing it names
-      const [px, py] = at(x, y); ctx.textAlign = align; ctx.fillText(text, tx, ty);
-      ctx.beginPath(); ctx.moveTo(align === "right" ? tx + 5 : align === "left" ? tx - 5 : tx, ty - (align === "center" ? 16 : 5)); ctx.lineTo(px, py); ctx.stroke();
-    };
-    ctx.font = "400 15px -apple-system, 'Segoe UI', Roboto, Arial, sans-serif";
-    note("clean-up door", 196, 98, "right", 562, PRE_Y - 8);
-    note("receiver", 392, 98, "left", 544, POST_Y - 2);
-    note("the signal", 284, 492, "center", 150, (PRE_Y + POST_Y) / 2);
-    note("signal in storage", 154, 440, "right", 236, 150);
-  }
 }
 
-/* A sketch of the swing away from normal and back, built from the model's own numbers. */
-function curve(svg, first, months, after, name) {
-  const mid = 96;
-  const up = (v) => mid - Math.min(74, 26 + 52 * Math.log2(Math.max(v, 1 / v)));
-  const down = mid + Math.min(58, 14 + 70 * Math.abs(Math.log2(after)));
-  const path = (peak) => `M0,${mid} C26,${mid} 40,${peak} 84,${peak} C128,${peak} 136,${down} 186,${down} C250,${down} 300,${mid} 380,${mid}`;
-  svg.innerHTML = `
-    <line x1="0" y1="${mid}" x2="380" y2="${mid}" stroke="#cfcdc2" stroke-width="1" stroke-dasharray="4 5"/>
-    <path d="${path(up(months))}" fill="none" stroke="#9a9990" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
-    <path d="${path(up(first))}" fill="none" stroke="#171715" stroke-width="2.4" stroke-linecap="round"/>
-    <text x="378" y="${mid - 9}" text-anchor="end">normal</text>
-    <text x="84" y="${up(first) - 10}" text-anchor="middle" fill="#171715">${name} working</text>
-    <text x="186" y="${down + 21}" text-anchor="middle" fill="#171715">afterwards</text>`;
+/* The names on the picture are HTML laid over the drawing, so they stay sharp and readable on a small screen.
+   The drawing is taller than its window on most screens; fit() slides it so the middle is in view, or, when the
+   parts are being named, so that every name fits. */
+const NS = "http://www.w3.org/2000/svg";
+function picture(box) {
+  const cv = box.querySelector("canvas");
+  const leads = document.createElementNS(NS, "svg"); leads.setAttribute("class", "leads"); leads.setAttribute("preserveAspectRatio", "none"); leads.setAttribute("aria-hidden", "true");
+  const sends = el("span", "lbl", "this cell sends"), receives = el("span", "lbl", "this cell receives");
+  sends.style.left = "3%"; receives.style.right = "3%";
+  // [name, where the text is anchored (x, y) and how, where its line starts, the thing it names]
+  const notes = [
+    ["clean-up door", "right", 196, 93, [201, 93], at(562, PRE_Y - 8)],
+    ["receiver", "left", 392, 93, [387, 93], at(544, POST_Y - 2)],
+    ["the signal", "center", 284, 489, [284, 477], at(150, (PRE_Y + POST_Y) / 2)],
+    ["signal in storage", "right", 157, 435, [162, 435], at(236, 150)],
+  ].map(([text, align, x, y, from, to]) => ({ e: el("span", "lbl note", text), align, x, y, from, to }));
+  box.append(leads, sends, receives, ...notes.map((n) => n.e));
+  let shown = false;
+  function fit(labelled = shown) {
+    shown = labelled; const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+    const band = Math.min(CARD_H, CARD_W * h / w), top = labelled ? Math.min(80, CARD_H - band) : (CARD_H - band) / 2;
+    const px = (x) => (x / CARD_W * 100).toFixed(2) + "%", py = (y) => ((y - top) / band * 100).toFixed(2) + "%";
+    cv.style.marginTop = (-top / CARD_W * 100).toFixed(3) + "%";            // a percentage margin is measured against the width
+    sends.style.top = receives.style.top = py(285);
+    leads.setAttribute("viewBox", `0 ${top} ${CARD_W} ${band}`);
+    leads.textContent = "";
+    for (const n of notes) {
+      n.e.style.top = py(n.y);
+      if (n.align === "right") n.e.style.right = (100 - n.x / CARD_W * 100).toFixed(2) + "%";
+      else if (n.align === "left") n.e.style.left = px(n.x);
+      else { n.e.style.left = px(n.x); n.e.style.transform = "translate(-50%, -50%)"; }
+      const line = document.createElementNS(NS, "line");
+      line.setAttribute("x1", n.from[0]); line.setAttribute("y1", n.from[1]); line.setAttribute("x2", n.to[0].toFixed(1)); line.setAttribute("y2", n.to[1].toFixed(1));
+      leads.appendChild(line);
+    }
+  }
+  new ResizeObserver(() => fit()).observe(box);
+  return fit;
 }
 
 /* ========================================================== living forest */
@@ -430,10 +498,9 @@ const forest = {
   resize() { if (scene && !heroReady) scene.resize(); },
 };
 
-/* ============================================================= controller */
-const $ = (id) => document.getElementById(id);
-const state = { drug: null, show: "normal", recovering: false, stage: 0 };
-const ctxs = { basics: prepare($("cv-basics")), use: prepare($("cv")), rec: prepare($("cv-rec")) };
+/* =============================================================== the model */
+const ctxs = { basics: prepare($("cv-basics")), view: prepare($("cv")) };
+const fitBasics = picture($("pics-basics")), fitView = picture($("pics"));
 let sim = null, active = null, ticking = false;
 
 function settled(params) { const s = new Synapse(params); for (let i = 0; i < 6000; i++) s.step(); return s; }
@@ -442,89 +509,212 @@ function average(params) {                               // long-run signal the 
   for (let i = 0; i < 7000; i++) { s.step(); if (i > 3000) { g += s.signal(); n++; } }
   return g / n / BASE.signal;
 }
+/** How far the cells have recovered at each of the five stages after stopping (0 to 1). */
+const healing = (d) => [...d.h, Math.min(1, d.h[3] + (1 - d.h[3]) * .6)];
+
+/* ================================================================ the road */
+/* Eight stops on one line: before, with the drug, after months of it, then five stages of the time after stopping.
+   Above the line is the direction the drug pushes; below it is the swing back. The heights come from the model's own
+   numbers, so the line agrees with the picture, but it is a sketch and says so. */
+const STEPS = 8, USING = 3;                               // stops 0..2 are before and during use, 3..7 are afterwards
+const KEYS = ["", "with", "after-months", "first-days", "first-weeks", "first-months", "one-year", "two-years"];
+const AFTER_STAGES = ["The day after", "Weeks after", "Months after", "A year after", "Two years after"];
+const hashOf = (d, k) => "#/s/" + d.id + (k ? "/" + KEYS[k] : "");
+const stageName = (d, r) => (d.after ? AFTER_STAGES : STAGES)[r];
+
+const shapes = new Map();
+function shape(d) {
+  if (shapes.has(d.id)) return shapes.get(d.id);
+  const first = average(condition(d, "first")), dir = first >= 1 ? 1 : -1;                   // which way this drug pushes the signal
+  const push = Math.min(1, .35 + .7 * Math.abs(Math.log2(first)));                           // drawn upward whichever way that is
+  const later = Math.max(-.45, Math.min(push * .9, .7 * dir * Math.log2(average(condition(d, "chronic")))));   // after months, with the drug: a smaller push, sometimes none
+  const drop = Math.min(1, .24 + 1.2 * Math.abs(Math.log2(average(condition(d, "recovery", d.h[0])))));
+  const h = healing(d), left = Math.max(.05, 1 - h[0]);
+  const v = [0, push, later, ...h.map((x) => -drop * (1 - x) / left)];
+  shapes.set(d.id, v); return v;
+}
+function stopNames(d) {                                   // short names for the stops, on two lines where there are two words
+  const n = SHORT[d.id], w = n.startsWith("the ") ? "With the<br>" + n.slice(4) : "With<br>" + n;
+  const later = d.after ? ["A day", "Weeks", "Months", "A year", "Two years"] : STAGES.map((s) => s.replace(" ", "<br>"));   // under "Afterwards" the word "after" need not be repeated
+  return ["Before", w, d.after ? "Taken<br>again" : "After<br>months", ...later];
+}
+/* a smooth line through the stops that never overshoots them */
+function spline(P) {
+  const n = P.length, d = [], m = [];
+  for (let i = 0; i < n - 1; i++) d[i] = (P[i + 1][1] - P[i][1]) / (P[i + 1][0] - P[i][0]);
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+  for (let i = 0; i < n - 1; i++) {
+    if (d[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
+    const a = m[i] / d[i], b = m[i + 1] / d[i], q = a * a + b * b;
+    if (q > 9) { const t = 3 / Math.sqrt(q); m[i] = t * a * d[i]; m[i + 1] = t * b * d[i]; }
+  }
+  const r = (v) => v.toFixed(1), out = [];
+  for (let i = 0; i < n - 1; i++) {
+    const w = P[i + 1][0] - P[i][0];
+    out.push(`C${r(P[i][0] + w / 3)},${r(P[i][1] + m[i] * w / 3)} ${r(P[i + 1][0] - w / 3)},${r(P[i + 1][1] - m[i + 1] * w / 3)} ${r(P[i + 1][0])},${r(P[i + 1][1])}`);
+  }
+  return out;
+}
+const road = (function () {
+  const host = $("road"), TALL = 100;
+  host.innerHTML = `<div class="tl-tabs"><button type="button" data-g="0">Using</button><button type="button" data-g="1"></button></div>`
+    + `<div class="tl-curve"><svg role="img"></svg></div><div class="tl-stops"></div>`;
+  const svg = host.querySelector("svg"), tabs = [...host.querySelectorAll(".tl-tabs button")], row = host.querySelector(".tl-stops");
+  let d = null, i = 0, f = null, raf = 0, names = [], v = [], last = [1, USING];
+  const part = (k) => k < USING ? 0 : 1;
+  const folded = () => host.clientWidth < 448;                               // too narrow to name all eight stops: the part in use opens, the other folds
+  function goal() {
+    if (!folded()) return USING / STEPS;
+    const small = Math.max(.3, Math.min(.4, 100 / host.clientWidth));        // the folded part keeps room for its tab's name
+    return part(i) === 0 ? 1 - small : small;
+  }
+  function layout() {
+    const W = host.clientWidth; if (!W || !d) return;
+    const fold = folded(), g = part(i), yb = TALL * .38, up = TALL * .27, dn = TALL * .5;
+    const cu = f * W / USING, cr = (1 - f) * W / (STEPS - USING);
+    const xs = names.map((_, k) => k < USING ? cu * (k + .5) : f * W + cr * (k - USING + .5));
+    const ys = v.map((s) => yb - (s > 0 ? s * up : s * dn));
+    const segs = spline([[0, yb], ...xs.map((x, k) => [x, ys[k]]), [W, ys[STEPS - 1]]]);
+    const open = (k) => !fold || part(k) === g;
+    const n1 = (x) => x.toFixed(1);
+    svg.setAttribute("width", W); svg.setAttribute("height", TALL); svg.setAttribute("viewBox", `0 0 ${W} ${TALL}`);
+    svg.innerHTML = `<line x1="0" x2="${W}" y1="${yb}" y2="${yb}" stroke="#cfcdc2" stroke-dasharray="3 4"/>
+      <line x1="${n1(f * W)}" x2="${n1(f * W)}" y1="0" y2="${TALL}" stroke="#d9d6ca"/>
+      <text x="${W - 2}" y="${yb - 7}" text-anchor="end">normal</text>
+      ${fold ? "" : `<text x="${W - 2}" y="11" text-anchor="end">A sketch, not a measurement</text>`}
+      <path d="M0,${yb}${segs.join("")}" fill="none" stroke="#c4c1b4" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M0,${yb}${segs.slice(0, i + 1).join("")}" fill="none" stroke="#171715" stroke-width="1.9" stroke-linecap="round"/>
+      ${fold ? `<rect data-g="${1 - g}" x="${n1(g === 0 ? f * W : 0)}" y="0" width="${n1(g === 0 ? (1 - f) * W : f * W)}" height="${TALL}" fill="transparent"/>` : ""}
+      ${names.map((_, k) => !open(k) ? `<circle cx="${n1(xs[k])}" cy="${n1(ys[k])}" r="2.4" fill="${k <= i ? "#171715" : "#c4c1b4"}"/>`
+        : `<g data-k="${k}">${k === i ? `<circle cx="${n1(xs[k])}" cy="${n1(ys[k])}" r="11.5" fill="#171715" opacity=".13"/>` : ""}<circle cx="${n1(xs[k])}" cy="${n1(ys[k])}" r="22" fill="transparent"/>
+           <circle cx="${n1(xs[k])}" cy="${n1(ys[k])}" r="${k === i ? 6.2 : 4.6}" fill="${k === i ? "#171715" : "#faf9f5"}" stroke="${k <= i ? "#171715" : "#b9b6a9"}" stroke-width="1.6"/></g>`).join("")}`;
+    tabs.forEach((t, k) => { t.style.flexBasis = ((k === 0 ? f : 1 - f) * 100).toFixed(2) + "%"; t.setAttribute("aria-pressed", String(k === g)); });
+    row.innerHTML = names.map((name, k) => !open(k) ? "" : `<button type="button" data-k="${k}"${k === i ? ' aria-current="step"' : ""} style="left:${n1(k < USING ? cu * k : f * W + cr * (k - USING))}px;width:${n1(k < USING ? cu : cr)}px"><span>${name}</span></button>`).join("")
+      + (fold ? `<small style="${g === 0 ? "right:0;text-align:right" : "left:0;text-align:left"}">A sketch, not<br>a measurement</small>` : "");
+  }
+  host.addEventListener("click", (e) => {
+    const k = e.target.closest("[data-k]"), g = e.target.closest("[data-g]");
+    if (k) go(+k.dataset.k); else if (g && +g.dataset.g !== part(i)) go(last[+g.dataset.g]);
+  });
+  new ResizeObserver(() => { cancelAnimationFrame(raf); f = goal(); layout(); }).observe(host);
+  return {
+    show(drug, step) {
+      const fresh = drug !== d;
+      if (fresh) {
+        d = drug; names = stopNames(d); v = shape(d); last = [1, USING]; tabs[1].textContent = d.after ? "Afterwards" : "Recovering";
+        svg.setAttribute("aria-label", `A sketch, not a measurement: how far ${SHORT[d.id]} pushes the brain from normal, the swing back afterwards, and the return over two years.`);
+      }
+      i = step; last[part(i)] = i;
+      const to = goal(); cancelAnimationFrame(raf);
+      if (fresh || f === null || REDUCED || Math.abs(to - f) < .001) { f = to; layout(); return; }
+      const from = f, t0 = performance.now();
+      const frame = (now) => { const t = Math.min(1, (now - t0) / 520); f = from + (to - from) * (1 - Math.pow(1 - t, 3.2)); layout(); if (t < 1) raf = requestAnimationFrame(frame); };
+      raf = requestAnimationFrame(frame);
+    },
+  };
+})();
+
+/* ============================================================= controller */
+const state = { drug: null, step: 0 };
+const TITLE = document.title;
+function go(k) { if (state.drug) location.hash = hashOf(state.drug, Math.max(0, Math.min(STEPS - 1, k))); }
+
 /** Real testimony for a substance and slot, each with its speaker and a link to where it was published. */
-function quotes(el, d, slot, pick) {
+function quotes(box, d, slot, pick) {
   let list = (QUOTES[d.id] || []).filter((q) => q[0] === slot);
   if (pick !== undefined) list = list.slice(pick, pick + 1);
-  el.textContent = "";
+  if (list.length) box.append(el("h3", "lab", "In their own words"));
   for (const [, text, who, source, url] of list) {
-    const f = document.createElement("figure"); f.className = "q";
-    const b = document.createElement("blockquote"); b.textContent = "\u201c" + text + "\u201d";
-    const c = document.createElement("figcaption"); c.append(who + ". ");
-    const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = source; c.appendChild(a);
-    f.append(b, c); el.appendChild(f);
+    const f = el("figure", "q"), c = el("figcaption", "", who + ". "), a = el("a", "", source);
+    a.href = url; a.target = "_blank"; a.rel = "noopener"; c.appendChild(a);
+    f.append(el("blockquote", "", "“" + text + "”"), c); box.appendChild(f);
   }
-  return list.length;
 }
-function paragraphs(el, lines) { el.textContent = ""; for (const t of lines) { const p = document.createElement("p"); p.textContent = t; el.appendChild(p); } }
-function buttons(box, items, current, pick) {
-  box.textContent = "";
-  items.forEach(([value, label]) => {
-    const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", String(value === current));
-    b.addEventListener("click", () => pick(value)); box.appendChild(b);
-  });
-}
-
-function showUse() {
-  const d = state.drug, withName = "With " + SHORT[d.id];
-  sim = settled(state.show === "normal" ? condition(null) : condition(d, state.show === "months" ? "chronic" : "first"));
-  active = "use";
-  buttons($("seg"), [["normal", "Normal"], ["drug", withName], ["months", "After months"]], state.show, (v) => { state.show = v; showUse(); });
-  $("tag").textContent = state.show === "normal" ? "A healthy brain" : state.show === "drug" ? withName : "After months of use";
-  $("cap").textContent = state.show === "normal" ? SEEING.normal + " Now choose “" + withName + "”."
-    : named(state.show === "drug" ? SEEING[d.kind] : (MONTHS[d.kind] || MONTHS.reward), d);
-}
-function showRec() {
-  const d = state.drug, i = state.stage, last = STAGES.length - 1;
-  const h = i < 4 ? d.h[i] : Math.min(1, d.h[3] + (1 - d.h[3]) * .6);
-  sim = settled(condition(d, "recovery", h)); active = "rec";
-  buttons($("stops"), STAGES.map((s, k) => [k, s]), i, (v) => { state.stage = v; showRec(); });
-  const title = d.after ? ["The day after", "Weeks after", "Months after", "A year after", "Two years after"][i] + " " + SHORT[d.id] : STAGES[i] + " without " + SHORT[d.id];
-  $("r-tag").textContent = title; $("r-name").textContent = title;
-  $("r-lead").textContent = (d.after ? STAGE_LEAD_AFTER : STAGE_LEAD)[i];
-  $("r-intro").hidden = i > 0;
-  // withdrawal testimony sits with the first two stages, later-recovery testimony with the last two
-  const slot = i <= 1 ? ["B", i] : i >= 3 ? ["C", i - 3] : null;
-  $("r-voice-box").hidden = !slot || !quotes($("r-voice"), d, slot[0], slot[1]);
-  $("r-body").textContent = i < 4 ? d.rec[i] : BODY_TWO[d.g];
-  $("r-brain").textContent = ((BRAIN_REC_OWN[d.id] || {})[i] || BRAIN_REC[brainFamily(d)][i])
-    + (d.id === "synthcann" ? " This is borrowed from research on cannabis; recovery from these chemicals has not been studied in brain scans." : "");
-  $("r-mind").textContent = named((d.after ? MIND_AFTER : MIND)[i], d);
-  $("cv-rec").style.filter = `saturate(${(.45 + .55 * h).toFixed(2)}) brightness(${(.86 + .14 * h).toFixed(2)})`;   // the early stretch looks as drained as it feels
-  $("r-next").textContent = i < last ? "Next: " + STAGES[i + 1].toLowerCase() : "Back to " + (/^[A-Z]{2,}/.test(d.name) ? d.name : d.name.toLowerCase());
-  $("r-next").className = i < last ? "btn" : "btn quiet";
+const part = (box, label, lines) => { if (label) box.append(el("h3", "lab", label)); for (const t of lines) box.append(el("p", "", t)); return box; };
+const inBrain = (lines) => part(el("div", "inbrain"), "In the brain", lines);
+function warning(text, label) { const w = el("div", "warn"); w.append(el("b", "", label), el("span", "", text)); return w; }
+function helpLines() {
+  const ul = el("ul");
+  for (const [where, line, href] of HELP) {
+    const a = el("a"); a.href = href; if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+    a.append(el("span", "", where), el("strong", "", line)); const li = el("li"); li.append(a); ul.append(li);
+  }
+  return ul;
 }
 
-function renderDrug() {
-  const d = state.drug, lower = /^[A-Z]{2,}/.test(d.name) ? d.name : d.name.charAt(0).toLowerCase() + d.name.slice(1);
-  $("use").hidden = state.recovering; $("rec").hidden = !state.recovering;
-  $("view-back-label").textContent = state.recovering ? d.name : "All drugs";
-  $("view-back").dataset.go = state.recovering ? "#/s/" + d.id : "#/choose";
-  if (!state.recovering) {
-    $("v-name").textContent = d.name; $("v-sub").textContent = cap(d.sub);
-    $("v-gist").textContent = d.gist; paragraphs($("v-brain"), d.brain); paragraphs($("v-person"), d.person); $("v-time-plain").textContent = TIME[d.id][0]; $("v-time-brain").textContent = TIME[d.id][1];
-    $("v-also").textContent = ALSO[d.id] || ""; $("v-also").hidden = !ALSO[d.id];
-    $("k-nt").textContent = SIGNALS[d.nt]; $("k-drug").textContent = SHORT[d.id];
-    $("to-rec").textContent = d.after ? "See what happens afterwards" : "See what recovery looks like";
-    $("v-hard-box").hidden = !!d.after; if (!d.after) $("v-hard").textContent = WHY_HARD[d.g];
-    $("v-words-box").hidden = !quotes($("v-words"), d, "A");
-    curve($("curve"), average(condition(d, "first")), average(condition(d, "chronic")), average(condition(d, "recovery", d.h[0])), SHORT[d.id]);
-    showUse();
+function renderStep() {
+  const d = state.drug, i = state.step, n = SHORT[d.id], r = i - USING, later = r >= 0, h = later ? healing(d)[r] : 1;
+  const title = i === 0 ? "Before " + n : i === 1 ? "With " + n : i === 2 ? (d.after ? "If " + n + " is taken again" : "After months of " + n)
+    : d.after ? AFTER_STAGES[r] + " " + n : STAGES[r] + " without " + n;
+  sim = settled(i === 0 ? condition(null) : i === 1 ? condition(d, "first") : i === 2 ? condition(d, "chronic") : condition(d, "recovery", h));
+  active = "view";
+  document.title = (n.startsWith("the ") ? d.name + ": " + title.charAt(0).toLowerCase() + title.slice(1) : title) + " · " + TITLE;
+  $("v-name").textContent = d.name; $("v-sub").textContent = d.sub;
+  road.show(d, i);
+
+  // headline: where this is, one sentence, and anything that must be read before stopping
+  const lead = i === 0 ? SEEING.normal : i === 1 ? d.gist : i === 2 ? TIME[d.id][0] : (d.after ? STAGE_LEAD_AFTER : STAGE_LEAD)[r];
+  const head = $("s-head"); head.textContent = "";
+  head.append(el("h2", "", title), el("p", "lead", lead));
+  if (r === 0 && d.warn) head.append(warning(d.warn, d.id === "kratom" ? "Important" : "Before stopping"));
+
+  // the picture
+  const pics = $("pics"), cv = $("cv");
+  pics.classList.toggle("labelled", i === 0); fitView(i === 0);
+  cv.setAttribute("aria-label", "Two brain cells passing a signal across the gap between them: " + title.charAt(0).toLowerCase() + title.slice(1));
+  cv.style.filter = later ? `saturate(${(.45 + .55 * h).toFixed(2)}) brightness(${(.86 + .14 * h).toFixed(2)})` : "none";   // the early stretch looks as drained as it feels
+  $("key").hidden = i === 0; $("k-nt").textContent = SIGNALS[d.nt]; $("k-drug").textContent = n; $("k-drug-li").hidden = i !== 1 && i !== 2;
+  const seen = i === 1 ? named(SEEING[d.kind], d) : i === 2 ? named(MONTHS[d.kind] || MONTHS.reward, d) : "";
+  $("cap").textContent = seen; $("cap").hidden = !seen;
+
+  // the words
+  const body = $("s-body"); body.textContent = "";
+  if (i === 0) {
+    part(body, "", ["In this picture the bright dots are " + SIGNALS[d.nt] + "."]);
+  } else if (i === 1) {
+    part(body, "What the person feels", d.person);
+    body.append(inBrain(ALSO[d.id] ? [...d.brain, ALSO[d.id]] : d.brain));
+  } else if (i === 2) {
+    body.append(inBrain([TIME[d.id][1]]));
+    if (!d.after) { part(body, "Why it is so hard to stop", [WHY_HARD[d.g]]); quotes(body, d, "A"); }
   } else {
-    $("r-over").textContent = (d.after ? "After " : "Recovering from ") + lower;
-    $("r-intro").textContent = d.after
+    if (r === 0) part(body, "", [d.after
       ? "This drug does not cause physical dependence. This is what the days, months and years afterwards tend to look like."
-      : named("Stopping is the hardest part. The brain has rebuilt itself around the drug, and it has to rebuild itself again without it. That takes weeks for some drugs and a year or more for others, and for a while it feels worse before it feels better.", d);
-    const w = $("r-warn"); w.hidden = !d.warn; if (d.warn) w.querySelector("span").textContent = d.warn;
-    showRec();
+      : named("Stopping is the hardest part. The brain has rebuilt itself around the drug, and it has to rebuild itself again without it. That takes weeks for some drugs and a year or more for others, and for a while it feels worse before it feels better.", d)]);
+    const lasting = d.warn === OPIOID_WARN;              // about the time after stopping, so it leads every later stage
+    if (r > 0 && lasting) body.append(warning(d.warn, "Important"));
+    part(body, "What it is like", [r < 4 ? d.rec[r] : BODY_TWO[d.g]]);
+    body.append(inBrain([((BRAIN_REC_OWN[d.id] || {})[r] || BRAIN_REC[brainFamily(d)][r])
+      + (d.id === "synthcann" ? " This is borrowed from research on cannabis; recovery from these chemicals has not been studied in brain scans." : "")]));
+    part(body, "In the mind", [named((d.after ? MIND_AFTER : MIND)[r], d)]);
+    if (r > 0 && d.warn && !lasting) body.append(warning(d.warn, "Important"));
+    // withdrawal testimony sits with the first two stages, later-recovery testimony with the last two;
+    // LSD and psilocybin have one quotation each, about a disturbance that lasted, and it sits with the stage that speaks of that
+    if (r <= 1) quotes(body, d, "B", r); else if (r >= 3) quotes(body, d, "C", r - 3); else if (d.after) quotes(body, d, "A");
+    body.append(el("p", "fine", "Timelines vary a great deal from person to person."));
+    const help = el("div", "help");
+    help.append(el("h3", "help-h", "Nobody has to do this alone"), el("p", "", "Addiction is a treatable health condition. These lines are free to call, for yourself or for someone close to you."), helpLines());
+    body.append(help);
   }
+
+  // Back and Next
+  $("s-back").hidden = i === 0;
+  const next = $("s-next");
+  next.textContent = i === 0 ? "Next: with " + n : i === 1 ? (d.after ? "Next: if taken again" : "Next: after months") : i === 2 ? ""
+    : i < STEPS - 1 ? "Next: " + stageName(d, r + 1).toLowerCase() : "Look at another";
+  if (i === 2) next.append(el("span", "wide", d.after ? "See what happens afterwards" : "See what recovery looks like"),   // the turn of the story, said in full where there is room
+                           el("span", "tight", d.after ? "Next: afterwards" : "Next: recovery"));
+
+  for (const e of [head, body, $("cap")]) { e.classList.remove("in"); void e.offsetWidth; e.classList.add("in"); }
+  cv.classList.remove("seep"); void cv.offsetWidth; cv.classList.add("seep");
 }
 
 let beat = 0;
 function tick() {
   if (!active) { ticking = false; return; }
   if (++beat % 2 === 0) sim.step();                      // half speed: the picture should be restful to watch
-  draw(ctxs[active], sim, active === "basics" || (active === "use" && state.show === "normal"));
+  draw(ctxs[active], sim);
   if (REDUCED) setTimeout(tick, 200); else requestAnimationFrame(tick);
 }
 
@@ -536,25 +726,22 @@ function route() {
   window.scrollTo(0, 0);
   if (name === "intro") forest.start(); else forest.stop();
   active = null;
-  if (name === "basics") { sim = settled(condition(null)); active = "basics"; }
+  if (name === "basics") { sim = settled(condition(null)); active = "basics"; fitBasics(true); }
   if (drug) {
-    const recovering = parts[2] === "recovery";
-    if (state.drug !== drug) state.show = "normal";
-    if (state.drug !== drug || state.recovering !== recovering) state.stage = 0;
-    state.drug = drug; state.recovering = recovering; renderDrug();
-  }
+    state.drug = drug;
+    state.step = parts[2] === "recovery" ? USING : Math.max(0, KEYS.indexOf(parts[2] || ""));     // "recovery" is the address older links used
+    renderStep();
+  } else { state.drug = null; document.title = name === "sources" ? "Sources · " + TITLE : TITLE; }
   if (active && !ticking) { ticking = true; tick(); }
 }
 
 function buildList() {
   const list = $("list");
   GROUPS.forEach((g, gi) => {
-    const box = document.createElement("div"); box.className = "group";
-    const h = document.createElement("p"); h.textContent = g; box.appendChild(h);
+    const box = el("div", "group"); box.appendChild(el("p", "", g));
     DRUGS.filter((d) => d.g === gi).forEach((d) => {
-      const b = document.createElement("button"); b.className = "row"; b.dataset.go = "#/s/" + d.id;
-      const n = document.createElement("b"); n.textContent = d.name; const s = document.createElement("span"); s.textContent = d.sub;
-      b.append(n, s); box.appendChild(b);
+      const b = el("button", "row"); b.dataset.go = "#/s/" + d.id;
+      b.append(el("b", "", d.name), el("span", "", d.sub)); box.appendChild(b);
     });
     list.appendChild(box);
   });
@@ -571,11 +758,22 @@ function buildList() {
     }
   }
 })();
-document.addEventListener("click", (e) => { const go = e.target.closest("[data-go]"); if (go) location.hash = go.dataset.go; });
-$("to-rec").addEventListener("click", () => { location.hash = "#/s/" + state.drug.id + "/recovery"; });
-$("r-next").addEventListener("click", () => {
-  if (state.stage < STAGES.length - 1) { state.stage++; showRec(); if (window.innerWidth <= 900) $("stops").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" }); }
-  else location.hash = "#/s/" + state.drug.id;
+
+const helpBox = $("help");
+$("help-lines").append(helpLines());
+document.addEventListener("click", (e) => {
+  const to = e.target.closest("[data-go]"); if (to) location.hash = to.dataset.go;
+  if (e.target.closest("[data-help]")) helpBox.showModal();
+});
+helpBox.addEventListener("click", (e) => { if (e.target === helpBox) helpBox.close(); });      // a click on the dimmed page behind it
+helpBox.addEventListener("close", () => document.querySelector("#view.on [data-help]")?.focus({ preventScroll: true }));   // Safari does not return focus by itself
+$("help-close").addEventListener("click", () => helpBox.close());
+$("s-back").addEventListener("click", () => go(state.step - 1));
+$("s-next").addEventListener("click", () => { if (state.step < STEPS - 1) go(state.step + 1); else location.hash = "#/choose"; });
+document.addEventListener("keydown", (e) => {              // left and right arrows walk the road
+  if (!state.drug || helpBox.open || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.key === "ArrowRight" && state.step < STEPS - 1) go(state.step + 1);
+  if (e.key === "ArrowLeft" && state.step > 0) go(state.step - 1);
 });
 window.addEventListener("hashchange", route);
 window.addEventListener("resize", () => forest.resize());
@@ -583,7 +781,7 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) fores
 
 const BASE = calibrate();
 buildList(); route();
-window.__app = { DRUGS, condition, Synapse, BASE, state };
+window.__app = { DRUGS, condition, Synapse, BASE, state, shape };
 </script>
 </body>
 </html>
