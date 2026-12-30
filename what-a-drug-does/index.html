@@ -7,7 +7,7 @@
 <title>What a drug does inside the brain</title>
 <style>
   :root {
-    --bg: #faf9f5; --fill: #efede3; --line: #e3e1d6; --rule: #cfcdc2; --ink: #171715; --soft: #3d3d3a; --muted: #72716b;
+    --bg: #faf9f5; --fill: #efede3; --line: #e3e1d6; --rule: #cfcdc2; --ink: #171715; --soft: #3d3d3a; --muted: #6b6a64;
     --accent: #1f6f54; --warn: #a8432d; --card: #0c1310;
     --serif: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -15,7 +15,7 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   [hidden] { display: none !important; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.62 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-  .screen { display: none; min-height: 100dvh; }
+  .screen { display: none; min-height: 100vh; min-height: 100dvh; }
   .screen.on { display: block; animation: rise .55s cubic-bezier(.16, 1, .3, 1); }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .screen.on { animation: none; } }
@@ -68,6 +68,7 @@
   .pics { position: relative; overflow: hidden; aspect-ratio: 500 / 375; }
   .pics.labelled { aspect-ratio: 500 / 425; } .pics.whole { aspect-ratio: 500 / 528; }
   .pics canvas { position: absolute; left: 0; top: 0; display: block; width: 100%; aspect-ratio: 500 / 528; transition: filter 1.4s ease; }
+  @supports not (aspect-ratio: 1) { .pics::before { content: ""; display: block; padding-top: 75%; } .pics.labelled::before { padding-top: 85%; } .pics.whole::before { padding-top: 105.6%; } }
   .lbl { position: absolute; transform: translateY(-50%); font: 400 13px/1.2 var(--sans); color: rgba(236, 244, 239, .78);
          text-shadow: 0 1px 5px rgba(8, 14, 11, .95), 0 0 2px rgba(8, 14, 11, .8); white-space: nowrap; pointer-events: none; }
   .lbl.note { font-size: 14.5px; color: rgba(236, 244, 239, .92); display: none; }
@@ -88,11 +89,13 @@
   #view .page { padding-bottom: 28px; }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
   .bar .back { margin-bottom: 0; }
-  .help-open { padding: 9px 16px; border: 1px solid var(--rule); border-radius: 10px; background: none; cursor: pointer;
+  .help-open { padding: 12px 16px; border: 1px solid var(--rule); border-radius: 10px; background: none; cursor: pointer;
                font: 500 15.5px/1.2 var(--sans); color: var(--ink); transition: background .2s ease; }
   .help-open:hover { background: var(--fill); }
-  .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 72px; align-items: start; }
-  .side { position: sticky; top: 24px; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 72px; align-items: start;
+           grid-template-areas: "name side" "main side"; }
+  .stage > .name { grid-area: name; } .main { grid-area: main; }
+  .side { grid-area: side; position: sticky; top: 24px; }
   .name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin-bottom: 14px; }
   .name h1 { margin: 0; } .name span { font-size: 17px; color: var(--muted); }
   #s-head h2 { margin: 0 0 10px; font-size: 30px; }
@@ -108,6 +111,9 @@
   .foot .btn { padding: 14px 28px; white-space: nowrap; }
   .foot .btn.quiet { background: var(--bg); } .foot .btn.quiet:hover { background: var(--fill); }
   .foot .tight { display: none; }
+  #s-body a, .road button { scroll-margin-bottom: 120px; }                    /* a focused link or stop is never left under Back and Next */
+  #view p, #view blockquote, #view .warn, dialog.help p { text-wrap: pretty; }
+  #view h2, .help .help-h, .name h1 { text-wrap: balance; }
   .in { animation: rise .5s cubic-bezier(.16, 1, .3, 1); }
   .seep { animation: seep .8s ease; }
   @keyframes seep { from { opacity: .3; } to { opacity: 1; } }
@@ -145,7 +151,7 @@
 
   /* words that need care, and help */
   .warn { border-left: 2px solid var(--warn); padding: 4px 0 4px 18px; margin: 24px 0 8px; color: var(--ink); max-width: 34em; }
-  .warn b { display: block; color: var(--warn); font-weight: 500; font-size: 15px; margin-bottom: 4px; }
+  .warn h3 { display: block; color: var(--warn); font-weight: 500; font-size: 15px; margin-bottom: 4px; }
   h2.sub { font-size: 23px; margin: 30px 0 8px; }
   figure.q { margin: 22px 0 0; padding: 0 0 0 20px; border-left: 1.5px solid var(--rule); max-width: 34em; }
   figure.q blockquote { margin: 0; font: italic 400 21px/1.5 var(--serif); color: var(--ink); }
@@ -154,19 +160,23 @@
   figure.q figcaption a:hover { color: var(--ink); }
   .lab + figure.q { margin-top: 10px; }
   .fine { font-size: 14.5px; color: var(--muted); margin-top: 16px; }
-  #s-body .fine { margin-top: 26px; }
+  #s-body .fine { margin-top: 26px; } #s-body .fine a { text-decoration-color: var(--rule); text-underline-offset: 3px; }
   .help ul { margin: 0; padding: 0; list-style: none; max-width: 34em; }
   .help li { border-top: 1px solid var(--line); }
   .help li a { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 11px 0; color: var(--soft); text-decoration: none; }
-  .help li a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
-  .help strong { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .help li a:hover strong { text-decoration-color: var(--ink); }
+  .help strong { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap;
+                 text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
   .help .help-h { font: 400 28px/1.2 var(--serif); letter-spacing: -0.012em; margin: 0 0 12px; }
   div.help { margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--line); max-width: 34em; }
   dialog.help { margin: auto; padding: 32px 34px 30px; border: 0; border-radius: 16px; background: var(--bg); color: var(--ink);
                 width: min(480px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); overflow: auto; }
-  dialog.help[open] { animation: rise .4s cubic-bezier(.16, 1, .3, 1); }
+  dialog.help:not([open]) { display: none; }                                  /* these two lines matter only where <dialog> is unknown */
+  dialog.help[open] { display: block; animation: rise .4s cubic-bezier(.16, 1, .3, 1); }
   dialog.help::backdrop { background: rgba(20, 22, 18, .42); }
   dialog.help .btn { width: 100%; margin-top: 22px; }
+  dialog.help { overscroll-behavior: contain; } html.held { overflow: hidden; }   /* the page behind the sheet stays where it is */
+  #help-title:focus { outline: none; }                                        /* the sheet opens with its heading in focus, so that no helpline looks chosen */
   @media (prefers-reduced-motion: reduce) { dialog.help[open] { animation: none; } }
 
   @media (max-width: 900px) {
@@ -179,8 +189,8 @@
     .actions .btn, #intro .btn { width: 100%; }
     .help li a { flex-direction: column; gap: 2px; }
     /* a substance on a phone: name, road, headline, picture, text, with Back and Next always at the thumb */
-    #view .page { display: flex; flex-direction: column; min-height: 100dvh; max-width: 700px; padding-bottom: 0; }
-    .bar { margin-bottom: 12px; }
+    #view .page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; max-width: 700px; padding-bottom: 0; }
+    .bar { margin-bottom: 12px; } .bar .back { padding: 13px 0; }
     .stage { display: flex; flex-direction: column; align-items: stretch; flex: 1; }
     .main, .side { display: contents; }
     .name { order: 1; margin-bottom: 12px; } .name h1 { font-size: 34px; } .name span { font-size: 15.5px; }
@@ -190,7 +200,9 @@
     #s-body { order: 5; flex: 1; padding: 20px 0 28px; }
     .foot { order: 6; z-index: 3; margin: 0 calc(-1 * var(--gut)); padding: 12px var(--gut) calc(14px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
     .foot .btn { flex: 1; min-width: 0; padding: 14px 10px; } .foot #s-back { flex: 0 0 88px; }
+    #s-body a, .road button { scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom)); }
     .pics { aspect-ratio: 500 / 310; }
+    @supports not (aspect-ratio: 1) { .pics::before { padding-top: 62%; } }
     .lbl { font-size: 12px; } .lbl.note { font-size: 12.5px; } .key { left: 12px; right: 12px; bottom: 9px; font-size: 12.5px; }
     .caption { font-size: 17px; } .card { border-radius: 14px; }
     figure.q blockquote { font-size: 19.5px; }
@@ -198,10 +210,23 @@
     dialog.help { margin: auto 0 0; width: 100%; max-height: 88dvh; border-radius: 22px 22px 0 0; padding: 26px 22px calc(22px + env(safe-area-inset-bottom)); }
   }
   @media (max-width: 520px) { .foot .wide { display: none; } .foot .tight { display: inline; } }
-  @media (max-width: 380px) { .key { left: 9px; right: 9px; font-size: 11.5px; letter-spacing: -.01em; } }
+  @media (max-width: 380px) { .key { left: 9px; right: 9px; font-size: 11.5px; letter-spacing: -.01em; } .tl-stops button { font-size: 11.5px; }
+                              .card .tag { left: 14px; top: 11px; padding-top: 9px; font-size: 11px; } .card .tag::before { width: 32px; } }
   @media (max-width: 350px) { :root { --gut: 16px; } .tl-stops button { font-size: 11px; } .lbl.note { font-size: 11px; } .key { font-size: 11px; } .tl-tabs button { font-size: 14px; } .name h1 { font-size: 30px; }
                               .foot .btn { font-size: 15.5px; padding: 14px 6px; } .foot #s-back { flex-basis: 70px; } }
-  @media (min-width: 901px) and (max-height: 700px) { .pics { aspect-ratio: 500 / 320; } }
+  /* a low window: on a laptop the picture gives up height so that its caption stays in view, and below that the column stops following;
+     on a phone held sideways the buttons go to the end of the text, the line is put away and the picture fits the height */
+  @media (min-width: 901px) { .pics:not(.labelled) { width: 100%; max-height: max(200px, calc(100vh - 360px)); max-height: max(200px, calc(100dvh - 360px)); } }
+  @media (min-width: 901px) and (max-height: 560px) { .side { position: static; } }
+  @media (max-width: 900px) and (max-height: 500px) { .foot { position: static; } .tl-curve, .tl-stops small { display: none; } }
+  @media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) { .media { align-self: center; width: min(100%, calc((100vh - 24px) * 500 / 425)); width: min(100%, calc((100dvh - 24px) * 500 / 425)); } }
+  @media (forced-colors: active) {                                             /* Windows contrast themes */
+    .foot { background: Canvas; }
+    .tl-tabs button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+    .tl-curve [stroke="#171715"] { stroke: CanvasText; } .tl-curve [fill="#171715"] { fill: CanvasText; } .tl-curve [fill="#faf9f5"] { fill: Canvas; }
+    .tl-curve [stroke="#8a887d"] { stroke: GrayText; } .tl-curve [fill="#8a887d"] { fill: GrayText; }
+    .key i { forced-color-adjust: none; }
+  }
 </style>
 </head>
 <body>
@@ -266,15 +291,11 @@
       <button class="back" data-go="#/choose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>All drugs</button>
       <button class="help-open" type="button" data-help>Get help</button>
     </div>
+    <!-- In this order a keyboard and a screen reader meet the road before the text, as the eye does. On a wide screen the grid puts the text on the left. -->
     <div class="stage">
-      <div class="main">
-        <div class="name"><h1 id="v-name"></h1><span id="v-sub"></span></div>
-        <div id="s-head" aria-live="polite"></div>
-        <div id="s-body"></div>
-        <div class="foot"><button class="btn quiet" id="s-back" type="button">Back</button><button class="btn" id="s-next" type="button"></button></div>
-      </div>
+      <div class="name"><h1 id="v-name"></h1><span id="v-sub"></span></div>
       <div class="side">
-        <div class="road" id="road"></div>
+        <nav class="road" id="road" aria-label="Stages"></nav>
         <div class="media">
           <div class="card"><div class="pics" id="pics"><canvas id="cv" role="img"></canvas>
             <ul class="key" id="key">
@@ -285,12 +306,17 @@
           <p class="caption" id="cap"></p>
         </div>
       </div>
+      <div class="main">
+        <div id="s-head" aria-live="polite"></div>
+        <div id="s-body"></div>
+        <div class="foot"><button class="btn quiet" id="s-back" type="button">Back</button><button class="btn" id="s-next" type="button"></button></div>
+      </div>
     </div>
   </div>
 </section>
 
 <dialog class="help" id="help" aria-labelledby="help-title">
-  <h2 class="help-h" id="help-title">Nobody has to do this alone</h2>
+  <h2 class="help-h" id="help-title" tabindex="-1" autofocus>Nobody has to do this alone</h2>
   <p>Addiction is a treatable health condition. These lines are free to call, for yourself or for someone close to you.</p>
   <div id="help-lines"></div>
   <button class="btn quiet" type="button" id="help-close">Close</button>
@@ -343,7 +369,7 @@ const FIT = .9, OFF_X = 25, OFF_Y = 44;                 // scale of the scene in
 const at = (x, y) => [OFF_X + y * FIT, OFF_Y + (X1 - x) * FIT];                    // scene point -> point in the drawing
 function prepare(cv) { cv.width = H * DPR; cv.height = (X1 - X0) * DPR; return cv.getContext("2d"); }
 
-function draw(ctx, sim) {
+function draw(ctx, sim, ease = .07) {
   const diamond = (x, y, s, rot = .785) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillRect(-s, -s, 2 * s, 2 * s); ctx.restore(); };
   const drugAt = (x, y, s, rot) => { ctx.fillStyle = C.drugGlow; ctx.beginPath(); ctx.arc(x, y, s * 2.4, 0, 6.283); ctx.fill(); ctx.fillStyle = C.drug; diamond(x, y, s, rot); };
   const p = sim.p, cw = ctx.canvas.width, ch = ctx.canvas.height;
@@ -405,7 +431,7 @@ function draw(ctx, sim) {
   }
   for (const tr of sim.transporters) {                  // clean-up doors
     ctx.fillStyle = C.part;
-    for (const dx of [-9, 3]) { ctx.beginPath(); ctx.roundRect(tr.x + dx, PRE_Y - 17, 6, 30, 3); ctx.fill(); }
+    for (const dx of [-9, 3]) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(tr.x + dx, PRE_Y - 17, 6, 30, 3); else ctx.rect(tr.x + dx, PRE_Y - 17, 6, 30); ctx.fill(); }
     if (tr.pulse) {
       const d = p.reverse ? 1 : -1; ctx.fillStyle = C.signal; ctx.globalAlpha = tr.pulse / 8;
       ctx.beginPath(); ctx.moveTo(tr.x - 6, PRE_Y + 21 - 6 * d); ctx.lineTo(tr.x + 6, PRE_Y + 21 - 6 * d); ctx.lineTo(tr.x, PRE_Y + 21 + 6 * d); ctx.fill(); ctx.globalAlpha = 1;
@@ -431,7 +457,7 @@ function draw(ctx, sim) {
   }
   for (const q of sim.particles) {                      // ease each dot toward where the model has it, so it floats instead of jittering
     if (q.dx === undefined) { q.dx = q.x; q.dy = q.y; }
-    q.dx += (q.x - q.dx) * .07; q.dy += (q.y - q.dy) * .07;
+    q.dx += (q.x - q.dx) * ease; q.dy += (q.y - q.dy) * ease;
   }
   ctx.globalCompositeOperation = "lighter";             // the signal, luminous: overlapping halos read as density
   ctx.fillStyle = C.glow;
@@ -448,8 +474,9 @@ const NS = "http://www.w3.org/2000/svg";
 function picture(box) {
   const cv = box.querySelector("canvas");
   const leads = document.createElementNS(NS, "svg"); leads.setAttribute("class", "leads"); leads.setAttribute("preserveAspectRatio", "none"); leads.setAttribute("aria-hidden", "true");
-  const sends = el("span", "lbl", "this cell sends"), receives = el("span", "lbl", "this cell receives");
-  sends.style.left = "3%"; receives.style.right = "3%";
+  const cell = (does) => { const e = el("span", "lbl", "this cell"); e.append(document.createElement("br"), does); return e; };   // on two lines, so that the words stay clear of what is drawn beside them
+  const sends = cell("sends"), receives = cell("receives");
+  sends.style.left = "3%"; receives.style.right = "3%"; receives.style.textAlign = "right";
   // [name, where the text is anchored (x, y) and how, where its line starts, the thing it names]
   const notes = [
     ["clean-up door", "right", 196, 93, [201, 93], at(562, PRE_Y - 8)],
@@ -464,7 +491,7 @@ function picture(box) {
     const band = Math.min(CARD_H, CARD_W * h / w), top = labelled ? Math.min(80, CARD_H - band) : (CARD_H - band) / 2;
     const px = (x) => (x / CARD_W * 100).toFixed(2) + "%", py = (y) => ((y - top) / band * 100).toFixed(2) + "%";
     cv.style.marginTop = (-top / CARD_W * 100).toFixed(3) + "%";            // a percentage margin is measured against the width
-    sends.style.top = receives.style.top = py(285);
+    sends.style.top = receives.style.top = py(268);
     leads.setAttribute("viewBox", `0 ${top} ${CARD_W} ${band}`);
     leads.textContent = "";
     for (const n of notes) {
@@ -477,13 +504,13 @@ function picture(box) {
       leads.appendChild(line);
     }
   }
-  new ResizeObserver(() => fit()).observe(box);
+  if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(box); else window.addEventListener("resize", () => fit());
   return fit;
 }
 
 /* ========================================================== living forest */
 /* The opening scene is generated in forest.js. If WebGL is unavailable the still photograph behind it shows instead. */
-const scene = Forest(document.getElementById("forest"));
+const scene = typeof Forest === "function" ? Forest(document.getElementById("forest")) : null;
 const hero = document.getElementById("hero");
 let heroReady = false;
 hero.addEventListener("canplay", () => { heroReady = true; hero.style.opacity = 1; if (scene) scene.stop(); if (!REDUCED) hero.play().catch(() => {}); }, { once: true });
@@ -502,12 +529,15 @@ const forest = {
 const ctxs = { basics: prepare($("cv-basics")), view: prepare($("cv")) };
 const fitBasics = picture($("pics-basics")), fitView = picture($("pics"));
 let sim = null, active = null, ticking = false;
+let BASE = null; const base = () => BASE || (BASE = calibrate());     // the healthy reference, measured only if something asks for it
 
-function settled(params) { const s = new Synapse(params); for (let i = 0; i < 6000; i++) s.step(); return s; }
+function settled(params) {                               // with clean-up working the gap is steady by 3000 steps; jammed or reversed it fills slowly and needs 6000
+  const s = new Synapse(params), n = params.blocked || params.reverse ? 6000 : 3000; for (let i = 0; i < n; i++) s.step(); return s;
+}
 function average(params) {                               // long-run signal the next cell receives, relative to healthy
   const s = new Synapse(params); let g = 0, n = 0;
   for (let i = 0; i < 7000; i++) { s.step(); if (i > 3000) { g += s.signal(); n++; } }
-  return g / n / BASE.signal;
+  return g / n / base().signal;
 }
 /** How far the cells have recovered at each of the five stages after stopping (0 to 1). */
 const healing = (d) => [...d.h, Math.min(1, d.h[3] + (1 - d.h[3]) * .6)];
@@ -522,13 +552,22 @@ const AFTER_STAGES = ["The day after", "Weeks after", "Months after", "A year af
 const hashOf = (d, k) => "#/s/" + d.id + (k ? "/" + KEYS[k] : "");
 const stageName = (d, r) => (d.after ? AFTER_STAGES : STAGES)[r];
 
+/* Long-run signal for each substance: at first use, after months, and just after stopping. These are what average() estimates,
+   measured once over long runs, so that the line is the same on every visit and costs nothing to draw.
+   To regenerate after changing condition() or a substance's kind, power, h or toxic, paste this in the console (about two minutes):
+   JSON.stringify(Object.fromEntries(DRUGS.map((d) => [d.id, [condition(d, "first"), condition(d, "chronic"), condition(d, "recovery", d.h[0])].map((p) => { let t = 0; for (let k = 0; k < 100; k++) t += average(p); return +(t / 100).toFixed(3); })]))) */
+const LEVELS = { nicotine: [1.344, 0.807, 0.604], alcohol: [1.644, 1.179, 0.737], benzos: [1.96, 1.399, 0.737], ghb: [1.878, 1.409, 0.735], gabapentinoids: [0.658, 0.845, 1.241],
+  inhalants: [1.542, 1.098, 0.737], heroin: [1.544, 0.946, 0.596], fentanyl: [1.658, 1.026, 0.593], rxopioids: [1.451, 0.874, 0.597], kratom: [1.276, 0.755, 0.602],
+  cocaine: [1.499, 0.9, 0.595], meth: [2.184, 1.185, 0.614], rxstim: [1.853, 1.088, 0.603], mdma: [2.125, 1.276, 0.611], cathinones: [1.501, 0.897, 0.595], cannabis: [1.225, 0.731, 0.612],
+  synthcann: [1.499, 0.908, 0.598], lsd: [1.874, 1.409, 0.874], psilocybin: [1.874, 1.404, 0.88], ketamine: [0.413, 0.631, 1.152], nitrous: [0.672, 0.803, 1.121] };
 const shapes = new Map();
 function shape(d) {
   if (shapes.has(d.id)) return shapes.get(d.id);
-  const first = average(condition(d, "first")), dir = first >= 1 ? 1 : -1;                   // which way this drug pushes the signal
+  const [first, months, after] = LEVELS[d.id] || [average(condition(d, "first")), average(condition(d, "chronic")), average(condition(d, "recovery", d.h[0]))];
+  const dir = first >= 1 ? 1 : -1;                                                           // which way this drug pushes the signal
   const push = Math.min(1, .35 + .7 * Math.abs(Math.log2(first)));                           // drawn upward whichever way that is
-  const later = Math.max(-.45, Math.min(push * .9, .7 * dir * Math.log2(average(condition(d, "chronic")))));   // after months, with the drug: a smaller push, sometimes none
-  const drop = Math.min(1, .24 + 1.2 * Math.abs(Math.log2(average(condition(d, "recovery", d.h[0])))));
+  const later = Math.max(-.45, Math.min(push * .9, .7 * dir * Math.log2(months)));           // after months, with the drug: a smaller push, sometimes none
+  const drop = Math.min(1, .24 + 1.2 * Math.abs(Math.log2(after)));
   const h = healing(d), left = Math.max(.05, 1 - h[0]);
   const v = [0, push, later, ...h.map((x) => -drop * (1 - x) / left)];
   shapes.set(d.id, v); return v;
@@ -561,13 +600,13 @@ const road = (function () {
   host.innerHTML = `<div class="tl-tabs"><button type="button" data-g="0">Using</button><button type="button" data-g="1"></button></div>`
     + `<div class="tl-curve"><svg role="img"></svg></div><div class="tl-stops"></div>`;
   const svg = host.querySelector("svg"), tabs = [...host.querySelectorAll(".tl-tabs button")], row = host.querySelector(".tl-stops");
-  let d = null, i = 0, f = null, raf = 0, names = [], v = [], last = [1, USING];
+  let d = null, i = 0, f = null, raf = 0, names = [], v = [], last = [1, USING], moving = false, keep = null;
   const part = (k) => k < USING ? 0 : 1;
   const folded = () => host.clientWidth < 448;                               // too narrow to name all eight stops: the part in use opens, the other folds
   function goal() {
     if (!folded()) return USING / STEPS;
     const small = Math.max(.3, Math.min(.4, 100 / host.clientWidth));        // the folded part keeps room for its tab's name
-    return part(i) === 0 ? 1 - small : small;
+    return part(i) === 0 ? 1 - small : Math.max(.25, Math.min(.4, 86 / host.clientWidth));   // "Using" is a shorter word, and five stops need the room
   }
   function layout() {
     const W = host.clientWidth; if (!W || !d) return;
@@ -581,23 +620,32 @@ const road = (function () {
     svg.setAttribute("width", W); svg.setAttribute("height", TALL); svg.setAttribute("viewBox", `0 0 ${W} ${TALL}`);
     svg.innerHTML = `<line x1="0" x2="${W}" y1="${yb}" y2="${yb}" stroke="#cfcdc2" stroke-dasharray="3 4"/>
       <line x1="${n1(f * W)}" x2="${n1(f * W)}" y1="0" y2="${TALL}" stroke="#d9d6ca"/>
-      <text x="${W - 2}" y="${yb - 7}" text-anchor="end">normal</text>
-      ${fold ? "" : `<text x="${W - 2}" y="11" text-anchor="end">A sketch, not a measurement</text>`}
-      <path d="M0,${yb}${segs.join("")}" fill="none" stroke="#c4c1b4" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="${W - 2}" y="${yb - 14}" text-anchor="end" aria-hidden="true">normal</text>
+      ${fold ? "" : `<text x="0" y="${TALL - 3}" aria-hidden="true">A sketch, not a measurement</text>`}
+      <path d="M0,${yb}${segs.join("")}" fill="none" stroke="#8a887d" stroke-width="1.6" stroke-linecap="round"/>
       <path d="M0,${yb}${segs.slice(0, i + 1).join("")}" fill="none" stroke="#171715" stroke-width="1.9" stroke-linecap="round"/>
       ${fold ? `<rect data-g="${1 - g}" x="${n1(g === 0 ? f * W : 0)}" y="0" width="${n1(g === 0 ? (1 - f) * W : f * W)}" height="${TALL}" fill="transparent"/>` : ""}
-      ${names.map((_, k) => !open(k) ? `<circle cx="${n1(xs[k])}" cy="${n1(ys[k])}" r="2.4" fill="${k <= i ? "#171715" : "#c4c1b4"}"/>`
+      ${names.map((_, k) => !open(k) ? `<circle cx="${n1(xs[k])}" cy="${n1(ys[k])}" r="2.4" fill="${k <= i ? "#171715" : "#8a887d"}" pointer-events="none"/>`
         : `<g data-k="${k}">${k === i ? `<circle cx="${n1(xs[k])}" cy="${n1(ys[k])}" r="11.5" fill="#171715" opacity=".13"/>` : ""}<circle cx="${n1(xs[k])}" cy="${n1(ys[k])}" r="22" fill="transparent"/>
-           <circle cx="${n1(xs[k])}" cy="${n1(ys[k])}" r="${k === i ? 6.2 : 4.6}" fill="${k === i ? "#171715" : "#faf9f5"}" stroke="${k <= i ? "#171715" : "#b9b6a9"}" stroke-width="1.6"/></g>`).join("")}`;
+           <circle cx="${n1(xs[k])}" cy="${n1(ys[k])}" r="${k === i ? 6.2 : 4.6}" fill="${k === i ? "#171715" : "#faf9f5"}" stroke="${k <= i ? "#171715" : "#8a887d"}" stroke-width="1.6"/></g>`).join("")}`;
     tabs.forEach((t, k) => { t.style.flexBasis = ((k === 0 ? f : 1 - f) * 100).toFixed(2) + "%"; t.setAttribute("aria-pressed", String(k === g)); });
-    row.innerHTML = names.map((name, k) => !open(k) ? "" : `<button type="button" data-k="${k}"${k === i ? ' aria-current="step"' : ""} style="left:${n1(k < USING ? cu * k : f * W + cr * (k - USING))}px;width:${n1(k < USING ? cu : cr)}px"><span>${name}</span></button>`).join("")
+    const n = SHORT[d.id], said = (k) => k === 0 ? "Before " + n : k === 2 ? (d.after ? "If " + n + " is taken again" : "After months of " + n)
+      : names[k].replace("<br>", " ") + (k < USING ? "" : (d.after ? " after " : " without ") + n);       // the stop's full name, for a reader who cannot see the tab above it
+    if (row.contains(document.activeElement)) keep = document.activeElement.dataset.k;                  // the row is about to be rebuilt: remember the keyboard's place
+    row.innerHTML = names.map((name, k) => !open(k) ? "" : `<button type="button" data-k="${k}" aria-label="${said(k)}"${k === i ? ' aria-current="step"' : ""} style="left:${n1(k < USING ? cu * k : f * W + cr * (k - USING))}px;width:${n1(k < USING ? cu : cr)}px"><span>${name}</span></button>`).join("")
       + (fold ? `<small style="${g === 0 ? "right:0;text-align:right" : "left:0;text-align:left"}">A sketch, not<br>a measurement</small>` : "");
+    if (keep !== null && !moving) {                                                                     // ... and give it back, once the road has stopped moving
+      const b = document.activeElement === document.body || !document.activeElement ? row.querySelector(`[data-k="${keep}"]`) || row.querySelector("[aria-current]") : null;
+      keep = null; if (b) b.focus({ preventScroll: true });
+    }
   }
-  host.addEventListener("click", (e) => {
+  host.addEventListener("click", (e) => {                                      // the road and its tabs move the current page; they do not add to the browser's history
     const k = e.target.closest("[data-k]"), g = e.target.closest("[data-g]");
-    if (k) go(+k.dataset.k); else if (g && +g.dataset.g !== part(i)) go(last[+g.dataset.g]);
+    if (k) go(+k.dataset.k, true); else if (g && +g.dataset.g !== part(i)) go(last[+g.dataset.g], true);
   });
-  new ResizeObserver(() => { cancelAnimationFrame(raf); f = goal(); layout(); }).observe(host);
+  const still = () => { cancelAnimationFrame(raf); moving = false; row.style.opacity = ""; };
+  const resized = () => { still(); f = goal(); layout(); };
+  if (window.ResizeObserver) new ResizeObserver(resized).observe(host); else window.addEventListener("resize", resized);
   return {
     show(drug, step) {
       const fresh = drug !== d;
@@ -606,10 +654,15 @@ const road = (function () {
         svg.setAttribute("aria-label", `A sketch, not a measurement: how far ${SHORT[d.id]} pushes the brain from normal, the swing back afterwards, and the return over two years.`);
       }
       i = step; last[part(i)] = i;
-      const to = goal(); cancelAnimationFrame(raf);
+      const to = goal(); still();
       if (fresh || f === null || REDUCED || Math.abs(to - f) < .001) { f = to; layout(); return; }
-      const from = f, t0 = performance.now();
-      const frame = (now) => { const t = Math.min(1, (now - t0) / 520); f = from + (to - from) * (1 - Math.pow(1 - t, 3.2)); layout(); if (t < 1) raf = requestAnimationFrame(frame); };
+      const from = f, t0 = performance.now(); moving = true;
+      const frame = (now) => {
+        const t = Math.min(1, (now - t0) / 520); f = from + (to - from) * (1 - Math.pow(1 - t, 3.2));
+        if (t >= 1) moving = false;
+        layout(); row.style.opacity = t < 1 ? Math.max(0, Math.min(1, (t - .25) / .3)).toFixed(2) : "";   // the names come in once they have room
+        if (t < 1) raf = requestAnimationFrame(frame);
+      };
       raf = requestAnimationFrame(frame);
     },
   };
@@ -618,11 +671,17 @@ const road = (function () {
 /* ============================================================= controller */
 const state = { drug: null, step: 0 };
 const TITLE = document.title;
-function go(k) { if (state.drug) location.hash = hashOf(state.drug, Math.max(0, Math.min(STEPS - 1, k))); }
+let shownAt = 0;                                          // when the stage on screen was put there
+function go(k, inPlace) {                                 // Back, Next and the arrow keys add a page to the browser's history; the road moves the current one
+  if (!state.drug) return;
+  const to = hashOf(state.drug, Math.max(0, Math.min(STEPS - 1, k)));
+  if (to === location.hash) return;
+  if (inPlace) location.replace(to); else location.hash = to;
+}
 
 /** Real testimony for a substance and slot, each with its speaker and a link to where it was published. */
 function quotes(box, d, slot, pick) {
-  let list = (QUOTES[d.id] || []).filter((q) => q[0] === slot);
+  let list = ((typeof QUOTES === "undefined" ? {} : QUOTES)[d.id] || []).filter((q) => q[0] === slot);
   if (pick !== undefined) list = list.slice(pick, pick + 1);
   if (list.length) box.append(el("h3", "lab", "In their own words"));
   for (const [, text, who, source, url] of list) {
@@ -633,7 +692,7 @@ function quotes(box, d, slot, pick) {
 }
 const part = (box, label, lines) => { if (label) box.append(el("h3", "lab", label)); for (const t of lines) box.append(el("p", "", t)); return box; };
 const inBrain = (lines) => part(el("div", "inbrain"), "In the brain", lines);
-function warning(text, label) { const w = el("div", "warn"); w.append(el("b", "", label), el("span", "", text)); return w; }
+function warning(text, label) { const w = el("div", "warn"); w.append(el("h3", "", label), el("span", "", text)); return w; }
 function helpLines() {
   const ul = el("ul");
   for (const [where, line, href] of HELP) {
@@ -697,10 +756,14 @@ function renderStep() {
     help.append(el("h3", "help-h", "Nobody has to do this alone"), el("p", "", "Addiction is a treatable health condition. These lines are free to call, for yourself or for someone close to you."), helpLines());
     body.append(help);
   }
+  const fine = el("p", "fine", "A simplified picture. Not medical advice. "), src = el("a", "", "Sources");   // each stage has its own address, so each says this
+  src.href = "#/sources"; fine.append(src); body.append(fine);
 
   // Back and Next
-  $("s-back").hidden = i === 0;
   const next = $("s-next");
+  if (i === 0 && document.activeElement === $("s-back")) next.focus({ preventScroll: true });           // Back is about to hide: keep the keyboard's place
+  $("s-back").hidden = i === 0;
+  next.classList.toggle("quiet", i === STEPS - 1);                                                      // at the end of the road the helplines have the last word, not the way out
   next.textContent = i === 0 ? "Next: with " + n : i === 1 ? (d.after ? "Next: if taken again" : "Next: after months") : i === 2 ? ""
     : i < STEPS - 1 ? "Next: " + stageName(d, r + 1).toLowerCase() : "Look at another";
   if (i === 2) next.append(el("span", "wide", d.after ? "See what happens afterwards" : "See what recovery looks like"),   // the turn of the story, said in full where there is room
@@ -708,20 +771,42 @@ function renderStep() {
 
   for (const e of [head, body, $("cap")]) { e.classList.remove("in"); void e.offsetWidth; e.classList.add("in"); }
   cv.classList.remove("seep"); void cv.offsetWidth; cv.classList.add("seep");
+  shownAt = performance.now();
 }
 
-let beat = 0;
-function tick() {
+/* The picture moves at one restful pace on every screen: thirty steps of the model a second, however often the screen redraws.
+   It rests while nobody can see it: in a hidden tab, or scrolled out of view. */
+const STEP_MS = 1000 / 30, onScreen = { basics: true, view: true };
+let beat = 0, lastFrame = 0, owed = 0;
+const resting = () => document.hidden || !onScreen[active];
+function tick(now) {
   if (!active) { ticking = false; return; }
-  if (++beat % 2 === 0) sim.step();                      // half speed: the picture should be restful to watch
-  draw(ctxs[active], sim);
+  let ease = .07;
+  if (REDUCED || !now || !lastFrame) { if (++beat % 2 === 0) sim.step(); lastFrame = REDUCED ? 0 : now || 0; }   // reduced motion (a timer), or the first frame after a rest
+  else {
+    const dt = now - lastFrame;
+    if (dt < 10) { requestAnimationFrame(tick); return; }                       // a screen faster than 60 Hz: the extra frames are skipped
+    lastFrame = now; owed += Math.min(dt, 100);
+    if (owed >= STEP_MS) { sim.step(); owed = Math.min(owed - STEP_MS, STEP_MS); }
+    ease = 1 - Math.pow(.93, Math.min(dt, 100) / 16.7);                         // the dots drift toward their places at the same speed whatever the frame rate
+  }
+  draw(ctxs[active], sim, ease);
+  if (resting()) { ticking = false; lastFrame = 0; return; }
   if (REDUCED) setTimeout(tick, 200); else requestAnimationFrame(tick);
 }
+const wake = () => { if (active && !ticking) { ticking = true; tick(); } };
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((list) => { for (const e of list) onScreen[e.target.id === "pics" ? "view" : "basics"] = e.isIntersecting; wake(); });
+  io.observe($("pics")); io.observe($("pics-basics"));
+}
+document.addEventListener("visibilitychange", wake);
 
 function route() {
+  if (helpBox.open) closeHelp();                           // the browser's Back with the help sheet open
   const parts = location.hash.replace(/^#\/?/, "").split("/");
   const drug = parts[0] === "s" ? BY_ID[parts[1]] : null;
   const name = drug ? "view" : ["basics", "choose", "sources"].includes(parts[0]) ? parts[0] : "intro";
+  const stepping = drug && drug === state.drug && (innerWidth <= 520 || innerWidth <= 900 && innerHeight <= 500);   // a step within one substance, on a phone
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === name));
   window.scrollTo(0, 0);
   if (name === "intro") forest.start(); else forest.stop();
@@ -731,8 +816,9 @@ function route() {
     state.drug = drug;
     state.step = parts[2] === "recovery" ? USING : Math.max(0, KEYS.indexOf(parts[2] || ""));     // "recovery" is the address older links used
     renderStep();
+    if (stepping) window.scrollTo(0, Math.max(0, $("road").getBoundingClientRect().top + scrollY - 10));   // the road stays at the top, so the picture is on the first screen
   } else { state.drug = null; document.title = name === "sources" ? "Sources · " + TITLE : TITLE; }
-  if (active && !ticking) { ticking = true; tick(); }
+  wake();
 }
 
 function buildList() {
@@ -749,7 +835,7 @@ function buildList() {
 
 (function buildSources() {
   const box = $("source-list");
-  for (const [group, items] of SOURCES) {
+  for (const [group, items] of typeof SOURCES === "undefined" ? [] : SOURCES) {
     const h = document.createElement("h2"); h.className = "sub"; h.textContent = group; box.appendChild(h);
     for (const [what, name, url] of items) {
       const p = document.createElement("p"); p.style.fontSize = "17px";
@@ -760,18 +846,29 @@ function buildList() {
 })();
 
 const helpBox = $("help");
+const closeHelp = () => { if (helpBox.close) helpBox.close(); else helpBox.removeAttribute("open"); };
 $("help-lines").append(helpLines());
 document.addEventListener("click", (e) => {
   const to = e.target.closest("[data-go]"); if (to) location.hash = to.dataset.go;
-  if (e.target.closest("[data-help]")) helpBox.showModal();
+  if (e.target.closest("[data-help]")) {
+    if (!helpBox.showModal) { helpBox.setAttribute("open", ""); helpBox.scrollIntoView(); return; }
+    const page = document.documentElement, bar = innerWidth - page.clientWidth;   // the width of the scroll bar, where the browser draws one beside the page
+    page.classList.add("held"); page.style.paddingRight = bar > 0 ? bar + "px" : "";   // hold the page still, and keep the room its scroll bar took so nothing moves sideways
+    helpBox.showModal();
+  }
 });
-helpBox.addEventListener("click", (e) => { if (e.target === helpBox) helpBox.close(); });      // a click on the dimmed page behind it
-helpBox.addEventListener("close", () => document.querySelector("#view.on [data-help]")?.focus({ preventScroll: true }));   // Safari does not return focus by itself
-$("help-close").addEventListener("click", () => helpBox.close());
-$("s-back").addEventListener("click", () => go(state.step - 1));
-$("s-next").addEventListener("click", () => { if (state.step < STEPS - 1) go(state.step + 1); else location.hash = "#/choose"; });
+helpBox.addEventListener("click", (e) => {                 // a click on the dimmed page behind it; the sheet's own padding also reports the dialog as the target
+  if (e.target !== helpBox) return;
+  const r = helpBox.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeHelp();
+});
+helpBox.addEventListener("close", () => { document.documentElement.classList.remove("held"); document.documentElement.style.paddingRight = ""; const b = document.querySelector("#view.on [data-help]"); if (b) b.focus({ preventScroll: true }); });   // Safari does not return focus by itself
+$("help-close").addEventListener("click", closeHelp);
+const again = (e) => e.detail > 0 && performance.now() - shownAt < 350;   // the second tap of a double tap: the button under the finger has just changed its meaning
+$("s-back").addEventListener("click", (e) => { if (!again(e)) go(state.step - 1); });
+$("s-next").addEventListener("click", (e) => { if (again(e)) return; if (state.step < STEPS - 1) go(state.step + 1); else location.hash = "#/choose"; });
 document.addEventListener("keydown", (e) => {              // left and right arrows walk the road
-  if (!state.drug || helpBox.open || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (!state.drug || helpBox.open || e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
   if (e.key === "ArrowRight" && state.step < STEPS - 1) go(state.step + 1);
   if (e.key === "ArrowLeft" && state.step > 0) go(state.step - 1);
 });
@@ -779,9 +876,8 @@ window.addEventListener("hashchange", route);
 window.addEventListener("resize", () => forest.resize());
 document.addEventListener("visibilitychange", () => { if (document.hidden) forest.stop(); else if ($("intro").classList.contains("on")) forest.start(); });
 
-const BASE = calibrate();
 buildList(); route();
-window.__app = { DRUGS, condition, Synapse, BASE, state, shape };
+window.__app = { DRUGS, condition, Synapse, get BASE() { return base(); }, state, shape, average, LEVELS };
 </script>
 </body>
 </html>
