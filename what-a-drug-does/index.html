@@ -43,7 +43,7 @@
 
   /* opening */
   #intro { position: relative; color: #fff; background: #111c16 url(forest.jpg) center / cover no-repeat; }
-  #intro.on { display: flex; align-items: flex-end; }
+  #intro.on { display: flex; }
   #forest { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.6s ease; }
   /* hero.mp4, when present, plays over the generated forest. It is enlarged from the top so the lower edge of the frame is cropped. */
   #hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); transform-origin: 50% 0;
@@ -51,33 +51,67 @@
   #intro { overflow: hidden; }
   #intro::before { content: ""; position: absolute; inset: 0; z-index: 1;
                    background: linear-gradient(180deg, rgba(10, 20, 15, 0) 25%, rgba(10, 20, 15, .55) 62%, rgba(10, 20, 15, .88)); }
-  #intro .page { position: relative; z-index: 2; width: 100%; padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
-  #intro h1 { font-size: 64px; color: #fff; max-width: 12em; margin-bottom: 24px; }
-  #intro p { color: rgba(255, 255, 255, .9); font-size: 21px; max-width: 29em; }
-  #intro .btn { background: #fff; color: var(--ink); border-color: #fff; margin-top: 22px; padding: 15px 34px; }
-  #intro small { display: block; margin-top: 18px; font-size: 14px; color: rgba(255, 255, 255, .66); }
+  /* "Get help" sits where it does on every other screen; the words rest at the foot of the picture */
+  #intro .page { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  #intro .bar { justify-content: flex-end; }
+  #intro .help-open { color: #fff; border-color: rgba(255, 255, 255, .45); background: rgba(10, 20, 15, .55); }
+  #intro .help-open:hover { background: rgba(10, 20, 15, .8); }
+  .opening { position: relative; margin-top: auto; }
+  #intro h1 { font-size: 64px; color: #fff; max-width: 9.5em; margin-bottom: 24px; text-wrap: balance; }   /* two even lines, with or without text-wrap */
+  #intro p { color: rgba(255, 255, 255, .9); font-size: 21px; max-width: 26em; text-wrap: pretty; }
+  /* Where the window is too narrow for the words to stand clear of the sun, the shade is tied to the words instead of to the screen:
+     it begins above the title and is the same depth behind each line however tall the screen is. */
+  #intro::before { display: none; }
+  .opening::before { content: ""; position: absolute; z-index: -1; left: -100vw; right: -100vw; top: -130px; bottom: -100vh;
+                     background: linear-gradient(rgba(10, 20, 15, 0), rgba(10, 20, 15, .5) 130px, rgba(10, 20, 15, .78) 250px, rgba(10, 20, 15, .9) 520px); }
+  #intro .actions { margin-top: 30px; }
+  #intro .btn { background: #fff; color: var(--ink); border-color: #fff; padding: 15px 28px; }
+  #intro .btn:hover { background: var(--fill); }
+  #intro .btn.quiet { background: rgba(10, 20, 15, .3); color: #fff; border-color: rgba(255, 255, 255, .5); }
+  #intro .btn.quiet:hover { background: rgba(10, 20, 15, .65); }
+  #intro small { display: block; margin-top: 20px; font-size: 14px; color: rgba(255, 255, 255, .7); }
+  #intro :focus-visible { outline-color: #fff; }
 
   /* the first screen after the opening: text beside the picture */
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 72px; align-items: start;
            grid-template-areas: "top media" "rest media"; }
   .split > .top { grid-area: top; } .split > .rest { grid-area: rest; }
   .split > .media { grid-area: media; position: sticky; top: 28px; }
+  #basics .page { padding-bottom: 28px; }
+  #basics h1 { font-size: min(52px, 4.6vw); }             /* on one line beside the picture, down to the narrowest laptop window */
+  #basics h2 { margin-top: 38px; }
+  #basics .rest > p { margin-bottom: 0; }
+  #basics p, #choose p { text-wrap: pretty; }
+  #basics h1, #choose h1 { text-wrap: balance; }
+  #pics-basics { aspect-ratio: 500 / 464; }               /* the drawing from just above the cells to its foot, where the picture's name is written */
+  #basics .card { margin-left: auto; }                    /* where a low window makes the picture smaller than its column, it keeps to the page's right edge, under "Get help" */
+  @supports not (aspect-ratio: 1) { #pics-basics::before { padding-top: 92.8%; } }
+  /* the three steps carry the same numbers in the text and on the picture */
+  .steps { list-style: none; margin: 0 0 20px; padding: 0; counter-reset: step; }
+  .steps li { position: relative; margin: 0 0 14px; padding-left: 36px; max-width: 34em; counter-increment: step; text-wrap: pretty; }
+  .steps li::before, .lbl .n { border: 1px solid transparent; border-radius: 50%; font-family: var(--sans); font-style: normal; font-weight: 600; text-align: center; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: calc((1.48em - 24px) / 2); width: 24px; height: 24px;
+                      background: var(--ink); color: var(--bg); font-size: 14px; line-height: 22px; }
+  .lbl .n { display: inline-block; vertical-align: top; width: 20px; height: 20px; margin-bottom: 3px; background: rgba(236, 244, 239, .92); color: var(--card);
+            font-size: 13px; line-height: 18px; text-shadow: none; }
+  .lbl.num:not(.note) { transform: translateY(-42%); }     /* a cell's number stands over its name, clear of the dots that travel on from the receivers */
+  .lbl.note.num { padding-left: 26px; }
+  .lbl.note .n { position: absolute; left: 0; top: 50%; margin: -10px 0 0; }
 
   /* the picture: a 500 x 528 drawing seen through a window, so that its shape can follow the screen */
   .card { position: relative; border-radius: 16px; overflow: hidden; background: var(--card); }
   .pics { position: relative; overflow: hidden; aspect-ratio: 500 / 375; }
-  .pics.labelled { aspect-ratio: 500 / 425; } .pics.whole { aspect-ratio: 500 / 528; }
+  .pics.labelled { aspect-ratio: 500 / 425; }
   .pics canvas { position: absolute; left: 0; top: 0; display: block; width: 100%; aspect-ratio: 500 / 528; transition: filter 1.4s ease; }
-  @supports not (aspect-ratio: 1) { .pics::before { content: ""; display: block; padding-top: 75%; } .pics.labelled::before { padding-top: 85%; } .pics.whole::before { padding-top: 105.6%; } }
+  @supports not (aspect-ratio: 1) { .pics::before { content: ""; display: block; padding-top: 75%; } .pics.labelled::before { padding-top: 85%; } }
   .lbl { position: absolute; transform: translateY(-50%); font: 400 13px/1.2 var(--sans); color: rgba(236, 244, 239, .78);
          text-shadow: 0 1px 5px rgba(8, 14, 11, .95), 0 0 2px rgba(8, 14, 11, .8); white-space: nowrap; pointer-events: none; }
   .lbl.note { font-size: 14.5px; color: rgba(236, 244, 239, .92); display: none; }
   .leads { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
   .leads line { stroke: rgba(236, 244, 239, .45); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .pics.labelled .lbl.note, .pics.labelled .leads { display: block; }
-  .card .tag { position: absolute; left: 22px; top: 20px; color: rgba(255, 255, 255, .92); font: 500 12.5px/1 var(--sans);
-               letter-spacing: .16em; text-transform: uppercase; padding-top: 12px; }
-  .card .tag::before { content: ""; position: absolute; left: 0; top: 0; width: 44px; height: 1.5px; background: rgba(255, 255, 255, .8); }
+  .card .tag { position: absolute; left: 16px; bottom: 12px; font: 500 13.5px/1.3 var(--sans); color: rgba(236, 244, 239, .9);   /* what the picture shows, written where the legend is on a substance's screen */
+               text-shadow: 0 1px 5px rgba(8, 14, 11, .95), 0 0 2px rgba(8, 14, 11, .8); pointer-events: none; }
   .pics:not(.labelled)::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; pointer-events: none;      /* a little shade behind the legend */
                                 background: linear-gradient(rgba(8, 14, 11, 0), rgba(8, 14, 11, .5)); }
   .key { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 2px 18px; padding: 0; margin: 0; list-style: none;
@@ -142,14 +176,25 @@
   .tl-stops small { position: absolute; top: 7px; font: 400 11.5px/1.3 var(--sans); color: var(--muted); }
 
   /* chooser */
-  .groups { columns: 2; column-gap: 72px; margin-top: 12px; }
+  #choose .lead { margin-bottom: 6px; }
+  .aside { font-size: 17px; color: var(--muted); margin: 0; }
+  .aside a { display: inline-block; padding: 9px 0; color: var(--soft); text-decoration-color: var(--rule); text-underline-offset: 4px; }
+  .aside a:hover { color: var(--ink); text-decoration-color: var(--ink); }
+  #basics .back, #choose .back { min-height: 44px; }
+  #choose .fine a { position: relative; display: inline-block; text-underline-offset: 3px; }
+  #choose .fine a::after { content: ""; position: absolute; left: 0; right: 0; top: -14px; bottom: -14px; }   /* room for a thumb, without moving the lines */
+  .groups { columns: 2; column-gap: 72px; margin-top: 4px; }
   .group { break-inside: avoid; padding-top: 30px; }
-  .group > p { font: 500 14px var(--sans); color: var(--muted); margin: 0 0 4px; letter-spacing: .01em; }
-  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; width: 100%; text-align: left; padding: 13px 0;
-         background: none; border: 0; border-top: 1px solid var(--line); cursor: pointer; font: inherit; color: var(--ink); }
+  .group > .lab { margin: 0 0 6px; letter-spacing: 0; }
+  /* a name with its other names beneath it, so that every row is the same two lines and one glance down the left edge reads both */
+  .row { display: block; width: 100%; text-align: left; padding: 12px 0 13px; background: none; border: 0; border-top: 1px solid var(--line); cursor: pointer; font: inherit; color: var(--ink); }
+  .row b, .row span { display: block; }
   .row b { font: 400 23px/1.25 var(--serif); letter-spacing: -0.01em; transition: color .15s ease; }
-  .row span { font-size: 15px; color: var(--muted); text-align: right; }
+  .row span { margin-top: 1px; font-size: 16px; line-height: 1.4; color: var(--muted); text-wrap: balance; }
   .row:hover b { color: var(--accent); }
+  @media (max-width: 900px) { .groups { column-gap: 48px; } }
+  @media (max-width: 759px) { .groups { columns: 1; } }
+  @media (max-width: 380px) { .row span { letter-spacing: -.01em; } }
 
   /* words that need care, and help */
   .warn { border-left: 2px solid var(--warn); padding: 4px 0 4px 18px; margin: 24px 0 8px; color: var(--ink); max-width: 34em; }
@@ -184,11 +229,28 @@
   @media (max-width: 900px) {
     :root { --gut: 22px; }
     .page { padding: 20px var(--gut) calc(64px + env(safe-area-inset-bottom)); }
-    h1 { font-size: 38px; } #intro h1 { font-size: 44px; } h2 { font-size: 25px; } .lead { font-size: 20.5px; }
-    .split { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "media" "rest"; }
-    .split > .media { position: static; margin: 22px 0 8px; }
-    .groups { columns: 1; } .back { margin-bottom: 22px; }
-    .actions .btn, #intro .btn { width: 100%; }
+    h1 { font-size: 38px; } h2 { font-size: 25px; } .lead { font-size: 20.5px; }
+    .back { margin-bottom: 22px; }
+    /* the opening on a phone */
+    #intro .page { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+    #intro h1 { font-size: min(44px, 11.2vw); margin-bottom: 18px; }
+    #intro p { font-size: 19.5px; line-height: 1.5; margin-bottom: 14px; }
+    #intro .actions { margin-top: 24px; gap: 10px; }
+    #intro small { margin-top: 16px; }
+    /* the lesson on a phone: the picture holds at the top of the screen while the steps are read beneath it, and Next stays at the thumb */
+    #basics .page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; max-width: 700px; padding-bottom: 0; }
+    .split { display: flex; flex-direction: column; align-items: stretch; flex: 1; }
+    .split > .rest { display: contents; }
+    .split > .media { order: 0; position: sticky; top: 0; z-index: 2; align-self: stretch; width: auto; margin: 12px calc(-1 * var(--gut)) 0; padding: 8px var(--gut) 10px; background: var(--bg); }
+    .split > .media::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; background: linear-gradient(var(--bg), rgba(250, 249, 245, 0)); pointer-events: none; }
+    #basics .card { margin: 0 auto; max-width: max(288px, min(52vh, calc((100vh - 300px) * 500 / 464))); max-width: max(288px, min(52dvh, calc((100dvh - 300px) * 500 / 464))); }   /* on a short screen the picture gives up size, so that there is room to read under it */
+    #basics h1 { font-size: min(38px, 10.2vw); }
+    #basics h2 { margin: 16px 0 12px; }
+    #basics .rest > p { padding-bottom: 28px; }
+    #basics .foot { margin-top: auto; }
+    .steps li { padding-left: 34px; }
+    .lbl .n { width: 18px; height: 18px; font-size: 12px; line-height: 16px; } .lbl.note.num { padding-left: 24px; } .lbl.note .n { margin-top: -9px; }
+    .card .tag { left: 12px; bottom: 9px; font-size: 12.5px; }
     .help li a { flex-direction: column; gap: 2px; }
     /* a substance on a phone: name, road, headline, picture, text, with Back and Next always at the thumb */
     #view .page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; max-width: 700px; padding-bottom: 0; }
@@ -213,10 +275,12 @@
   }
   @media (max-width: 520px) { .foot .wide { display: none; } .foot .tight { display: inline; } }
   @media (max-width: 380px) { .key { left: 9px; right: 9px; font-size: 11.5px; letter-spacing: -.01em; } .tl-stops button { font-size: 11.5px; }
-                              .card .tag { left: 14px; top: 11px; padding-top: 9px; font-size: 11px; } .card .tag::before { width: 32px; } }
+                              .card .tag { left: 9px; font-size: 11.5px; letter-spacing: -.01em; } }
   @media (max-width: 350px) { :root { --gut: 16px; } .tl-stops button { font-size: 11px; } .lbl.note { font-size: 11px; } .key { font-size: 11px; } .tl-tabs button { font-size: 14px; } .name h1 { font-size: 30px; }
-                              .foot .btn { font-size: 15.5px; padding: 14px 6px; } .foot #s-back { flex-basis: 70px; } }
+                              .foot .btn { font-size: 15.5px; padding: 14px 6px; } .foot #s-back { flex-basis: 70px; }
+                              .card .tag { font-size: 11px; } }
   @media (max-width: 310px) { .tl-stops button { font-size: 10px; letter-spacing: -.02em; } .lbl.note { font-size: 10px; } }
+  @media (max-width: 599px) { #intro .actions .btn { width: 100%; padding-left: 12px; padding-right: 12px; } }
   /* a low window: on a laptop the picture gives up height so that its caption stays in view, and below that the column stops following;
      on a phone held sideways the buttons go to the end of the text, the line is put away and the picture fits the height */
   @media (min-width: 901px) { .pics:not(.labelled) { width: 100%; max-height: max(200px, calc(100vh - 400px)); max-height: max(200px, calc(100dvh - 400px)); } }
@@ -225,6 +289,36 @@
   @media (max-width: 900px) and (max-height: 500px) { .foot { position: static; } .tl-curve, .tl-stops small { display: none; } }
   @media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) { .media { align-self: center; width: min(100%, max(320px, calc((100vh - 24px) * 500 / 425))); width: min(100%, max(320px, calc((100dvh - 24px) * 500 / 425))); } }
   @media (max-width: 900px) and (max-height: 300px) and (orientation: landscape) { .key { font-size: 11px; } }
+  /* the front door in other windows.
+     The opening: in a low laptop window it gives up some of its size; on a small phone it is drawn in to fit one screen; on a tablet the title has more room.
+     The lesson: the names on a small picture are set smaller so that they fit; where the screen is too low to read under the picture, the picture stops following;
+     and where there is width for it (a tablet, or a phone held sideways) the picture stands beside the steps as it does on a laptop. */
+  @media (min-width: 901px) and (max-height: 700px) { #intro h1 { font-size: 52px; margin-bottom: 18px; } #intro .page { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+                                                      #basics .card { max-width: max(360px, calc((100vh - 110px) * 500 / 464)); max-width: max(360px, calc((100dvh - 110px) * 500 / 464)); } }   /* the picture whole on the first screen, under the bar */
+  @media (min-width: 901px) and (max-height: 859px) { #basics .page { padding-bottom: 0; } #basics h1 { margin-bottom: 16px; } #basics h2 { margin-top: 24px; }       /* the lesson closes up a little, to fit a laptop's window whole */
+                                                      .steps { margin-bottom: 18px; } .steps li { margin-bottom: 10px; } #basics .foot { margin-top: 0; padding-top: 24px; } }
+  @media (min-width: 600px) and (max-width: 900px) and (min-height: 701px) { #intro h1 { font-size: 52px; margin-bottom: 20px; } }
+  @media (max-width: 900px) and (max-height: 700px) { #intro .page { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }     /* the top stays as on every screen, so "Get help" does not move */
+                                                      #intro h1 { margin-bottom: 13px; } #intro .actions { margin-top: 18px; } #intro small { margin-top: 12px; } }
+  @media (max-width: 900px) and (max-height: 600px) { #basics .lbl.note { font-size: 11px; } }
+  @media (max-width: 900px) and (max-height: 519px) { .split > .media { position: static; } .split > .media::after { display: none; }
+                                                      #basics .card { max-width: max(288px, calc((100vh - 24px) * 500 / 464)); max-width: max(288px, calc((100dvh - 24px) * 500 / 464)); } }
+  @media (min-width: 720px) and (max-width: 900px), (min-width: 660px) and (max-width: 719px) and (max-height: 500px) and (orientation: landscape) {
+    #basics .page { display: block; min-height: 0; max-width: none; padding-bottom: 28px; }
+    .split { display: grid; column-gap: 36px; align-items: start; }
+    .split > .rest { display: block; }
+    .split > .media { position: sticky; top: 16px; align-self: start; margin: 0; padding: 0; } .split > .media::after { display: none; }
+    #basics .card { margin: 0 0 0 auto; max-width: max(288px, calc((100vh - 32px) * 500 / 464)); max-width: max(288px, calc((100dvh - 32px) * 500 / 464)); }
+    #basics h1 { font-size: min(38px, 4.9vw); }
+    #basics .rest > p { padding-bottom: 0; }
+    #basics .foot { margin: 12px 0 0; padding: 30px 0 22px; border-top: 0; background: linear-gradient(rgba(250, 249, 245, 0), var(--bg) 26px); }
+  }
+  @media (min-width: 660px) and (max-width: 900px) and (max-height: 500px) { #basics .page { padding-bottom: 20px; } #basics .foot { margin: 8px 0 0; padding: 16px 0 0; background: none; }
+                                                                             #basics .card { max-width: max(288px, calc((100vh - 92px) * 500 / 464)); max-width: max(288px, calc((100dvh - 92px) * 500 / 464)); } }
+  @media (max-width: 900px) and (min-width: 560px) and (max-height: 500px) and (orientation: landscape) {
+    #intro h1 { max-width: none; margin-bottom: 12px; } #intro p { max-width: 36em; margin-bottom: 10px; } #intro .actions { margin-top: 18px; } #intro small { margin-top: 12px; }
+    #intro .page { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+  }
   @media (forced-colors: active) {                                             /* Windows contrast themes */
     .foot { background: Canvas; }
     dialog.help { border: 1px solid CanvasText; }
@@ -242,30 +336,42 @@
   <canvas id="forest" aria-hidden="true"></canvas>
   <video id="hero" muted loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="page">
-    <h1>What a drug does inside the brain</h1>
-    <p>A quiet place to see how a drug takes hold, what it changes over time, and how the brain repairs itself after stopping.</p>
-    <p>It is not here to judge or to frighten. It is here so that what is happening makes sense, to the person going through it and to the people who love them.</p>
-    <button class="btn" data-go="#/basics">Begin</button>
-    <small>A simplified picture. Not medical advice.</small>
+    <div class="bar"><button class="help-open" type="button">Get help</button></div>
+    <div class="opening">
+      <h1>What a drug does inside the brain</h1>
+      <p>A quiet place to see how a drug takes hold, what it changes over time, and how the brain repairs itself after stopping.</p>
+      <p>It is not here to judge or to frighten. It is here so that what is happening makes sense, to the person going through it and to the people who love them.</p>
+      <div class="actions">
+        <button class="btn" type="button" data-go="#/basics">Start with how brain cells talk</button>
+        <button class="btn quiet" type="button" data-go="#/choose">Go to the list of drugs</button>
+      </div>
+      <small>A simplified picture. Not medical advice.</small>
+    </div>
   </div>
 </section>
 
 <section class="screen" id="basics">
   <div class="page">
-    <button class="back" data-go="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+    <div class="bar">
+      <button class="back" type="button" data-go="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Introduction</button>
+      <button class="help-open" type="button">Get help</button>
+    </div>
     <div class="split">
       <div class="top">
-        <h1>First, how brain cells talk</h1>
+        <h1>How brain cells talk</h1>
         <p class="lead">Everything you think and feel is brain cells passing messages to each other. One picture explains all of it.</p>
       </div>
-      <div class="media"><div class="card"><div class="pics whole labelled" id="pics-basics"><canvas id="cv-basics" role="img" aria-label="Two brain cells passing a signal across a gap"></canvas></div><span class="tag">A healthy brain</span></div></div>
+      <div class="media"><div class="card"><div class="pics labelled" id="pics-basics"><canvas id="cv-basics" role="img" aria-label="Two brain cells passing a signal across a gap"></canvas></div><span class="tag">A healthy brain</span></div></div>
       <div class="rest">
         <h2>Three things happen</h2>
-        <p class="lead"><b>Send.</b> One cell releases a chemical signal, the bright dots, into the gap.</p>
-        <p class="lead"><b>Receive.</b> The next cell catches the signal. That is the message arriving.</p>
-        <p class="lead"><b>Clean up.</b> The first cell takes the signal back, so the message stays short and clear.</p>
+        <!-- The numbers are on the picture too: 1 on the cell that sends, 2 on the cell that receives, 3 on a clean-up door. -->
+        <ol class="steps" role="list">
+          <li class="lead"><b>Send.</b> One cell releases a chemical signal, the bright dots, into the gap.</li>
+          <li class="lead"><b>Receive.</b> The next cell catches the signal. That is the message arriving.</li>
+          <li class="lead"><b>Clean up.</b> The first cell takes the signal back, so the message stays short and clear.</li>
+        </ol>
         <p>Every drug here interferes with at least one of these three steps. Because the brain keeps adjusting, much of what a drug changes can recover after stopping, though not always all of it.</p>
-        <div class="actions"><button class="btn" data-go="#/choose">Choose what to look at</button></div>
+        <div class="foot"><button class="btn" type="button" data-go="#/choose">Next: the list of drugs</button></div>
       </div>
     </div>
   </div>
@@ -273,9 +379,13 @@
 
 <section class="screen" id="choose">
   <div class="page">
-    <button class="back" data-go="#/basics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+    <div class="bar">
+      <button class="back" type="button" data-go="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Introduction</button>
+      <button class="help-open" type="button">Get help</button>
+    </div>
     <h1>What would you like to look at?</h1>
     <p class="lead">Cigarettes and twenty widely used drugs.</p>
+    <p class="aside">Or <a href="#/basics">start with how brain cells talk</a>.</p>
     <div class="groups" id="list"></div>
     <p class="fine" style="margin-top:44px;max-width:40em">This page simplifies a great deal and has not been reviewed by a medical professional. It is not medical advice. The words of people who have lived this are quoted briefly, with a link to where each was published. <a href="#/sources">Sources for the facts on this page</a>.</p>
   </div>
@@ -482,7 +592,7 @@ function draw(ctx, sim, ease = .07) {
    The drawing is taller than its window on most screens; fit() slides it so the middle is in view, or, when the
    parts are being named, so that every name fits. */
 const NS = "http://www.w3.org/2000/svg";
-function picture(box) {
+function picture(box, steps) {                              // steps: on the first lesson, number the three names that the three steps in the text speak of
   const cv = box.querySelector("canvas");
   const leads = document.createElementNS(NS, "svg"); leads.setAttribute("class", "leads"); leads.setAttribute("preserveAspectRatio", "none"); leads.setAttribute("aria-hidden", "true");
   const cell = (does) => { const e = el("span", "lbl", "this cell"); e.append(document.createElement("br"), does); return e; };   // on two lines, so that the words stay clear of what is drawn beside them
@@ -495,6 +605,9 @@ function picture(box) {
     ["the signal", "center", 284, 489, [284, 477], at(150, (PRE_Y + POST_Y) / 2)],
     ["signal in storage", "right", 157, 435, [162, 435], at(236, 150)],
   ].map(([text, align, x, y, from, to]) => ({ e: el("span", "lbl note", text), align, x, y, from, to }));
+  if (steps) [sends, receives, notes[0].e].forEach((e, k) => {                 // 1 sends, 2 receives, 3 cleans up
+    e.classList.add("num"); if (k < 2) e.prepend(document.createElement("br")); e.prepend(el("i", "n", String(k + 1)));
+  });
   box.append(leads, sends, receives, ...notes.map((n) => n.e));
   for (const e of box.querySelectorAll(".lbl")) e.setAttribute("aria-hidden", "true");   // they name places on the drawing; read aloud they are loose words, and the picture has its own description
   let shown = false;
@@ -539,7 +652,7 @@ const forest = {
 
 /* =============================================================== the model */
 const ctxs = { basics: prepare($("cv-basics")), view: prepare($("cv")) };
-const fitBasics = picture($("pics-basics")), fitView = picture($("pics"));
+const fitBasics = picture($("pics-basics"), true), fitView = picture($("pics"));
 let sim = null, active = null, ticking = false;
 let BASE = null; const base = () => BASE || (BASE = calibrate());     // the healthy reference, measured only if something asks for it
 
@@ -822,6 +935,9 @@ if ("IntersectionObserver" in window) {
 }
 document.addEventListener("visibilitychange", wake);
 
+let place = { known: false, y: 0, at: null }, listY = 0;                 // where the list was when it was last left (how far down, and which row had the keyboard), and how far down it is now
+const noteList = () => { if ($("choose").classList.contains("on")) listY = scrollY; };   // kept as it moves: when the browser's own Back or Forward leaves the list, Safari has moved the window before it tells the page
+window.addEventListener("scroll", noteList, { passive: true }); document.addEventListener("click", noteList, true); document.addEventListener("keydown", noteList, true);
 function route() {
   leaving = false;
   if (helpOpen()) closeHelp();                             // the browser's Back with the help sheet open
@@ -829,9 +945,17 @@ function route() {
   const drug = parts[0] === "s" && Object.prototype.hasOwnProperty.call(BY_ID, parts[1]) ? BY_ID[parts[1]] : null;
   const name = drug ? "view" : ["basics", "choose", "sources"].includes(parts[0]) ? parts[0] : "intro";
   const stepping = drug && drug === state.drug && (innerWidth <= 520 || innerWidth <= 900 && innerHeight <= 500);   // a step within one substance, on a phone
-  const was = document.querySelector(".screen.on");
+  const was = document.querySelector(".screen.on"), from = was ? was.id : "", left = state.drug;
+  if (from === "choose" && name !== "choose") place = { known: true, y: listY, at: $("choose").contains(document.activeElement) ? document.activeElement : null };   // leaving the list: remember where it was
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === name));
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0); listY = 0;
+  let kept = null;                                           // what takes the keyboard back in the list
+  if (name === "choose" && (from === "view" || from === "sources")) {       // back from a substance or from the sources: the list is where it was left, and so is the keyboard
+    const row = from === "view" && left ? document.querySelector('#list [data-go="#/s/' + left.id + '"]') : null;
+    if (place.known) { window.scrollTo(0, place.y); listY = place.y; kept = place.at || row; }
+    else if (row) { row.scrollIntoView({ block: "center" }); listY = scrollY; kept = row; }     // the substance was reached by a link, not from the list: show where it is
+    if (kept) kept.focus({ preventScroll: true });
+  }
   if (name === "intro") forest.start(); else forest.stop();
   active = null;
   if (name === "basics") { sim = settled(condition(null)); active = "basics"; fitBasics(true); }
@@ -840,8 +964,8 @@ function route() {
     state.step = parts[2] === "recovery" ? USING : Math.max(0, KEYS.indexOf(parts[2] || ""));     // "recovery" is the address older links used
     renderStep();
     if (stepping) window.scrollTo(0, Math.max(0, $("road").getBoundingClientRect().top + scrollY - 10));   // the road stays at the top, so the picture is on the first screen
-  } else { state.drug = null; document.title = name === "sources" ? "Sources · " + TITLE : TITLE; }
-  if (was && was.id !== name) { const h = document.querySelector("#" + name + " h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }   // a new screen: its heading takes the keyboard and is read out
+  } else { state.drug = null; document.title = (name === "sources" ? "Sources · " : name === "basics" ? "How brain cells talk · " : name === "choose" ? "All drugs · " : "") + TITLE; }
+  if (was && was.id !== name && !kept) { const h = document.querySelector("#" + name + " h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }   // a new screen: its heading takes the keyboard and is read out
   if (active && ticking) draw(ctxs[active], sim, 1);       // the loop is already running (with reduced motion, on a slow timer): show the new stage now
   wake();
 }
@@ -849,7 +973,7 @@ function route() {
 function buildList() {
   const list = $("list");
   GROUPS.forEach((g, gi) => {
-    const box = el("div", "group"); box.appendChild(el("p", "", g));
+    const box = el("div", "group"); box.appendChild(el("h2", "lab", g));
     DRUGS.filter((d) => d.g === gi).forEach((d) => {
       const b = el("button", "row"); b.dataset.go = "#/s/" + d.id;
       b.append(el("b", "", d.name), el("span", "", d.sub)); box.appendChild(b);
@@ -877,14 +1001,14 @@ const outside = (e) => { const r = helpBox.getBoundingClientRect(); return e.cli
 const closeHelp = (asked) => {                            // asked: the reader closed it (Close, Escape), as against a change of page closing it
   if (helpBox.close) { helpBox.close(); return; }
   if (!helpOpen()) return;
-  const back = asked || helpBox.contains(document.activeElement), b = document.querySelector("#view.on [data-help]");
+  const back = asked || helpBox.contains(document.activeElement), b = document.querySelector(".screen.on .help-open");
   helpBox.removeAttribute("open");
   if (back && b) { b.focus(); window.scrollTo(0, helpFrom); }   // back to where the reader was; after the focus, because a browser this old scrolls to whatever takes focus
 };
 $("help-lines").append(helpLines());
 document.addEventListener("click", (e) => {
   const to = e.target.closest("[data-go]"); if (to) location.hash = to.dataset.go;
-  if (e.target.closest("[data-help]")) {
+  if (e.target.closest("[data-help], .help-open")) {            // on a substance's screen the button is marked data-help; the same button on the screens before it is known by its class
     if (!helpBox.showModal) { if (!helpOpen()) helpFrom = scrollY; helpBox.setAttribute("open", ""); helpBox.scrollIntoView(); $("help-title").focus({ preventScroll: true }); return; }
     const page = document.documentElement, bar = innerWidth - page.clientWidth;   // the width of the scroll bar, where the browser draws one beside the page
     page.classList.add("held"); page.style.paddingRight = bar > 0 ? bar + "px" : "";   // hold the page still, and keep the room its scroll bar took so nothing moves sideways
@@ -895,7 +1019,7 @@ helpBox.addEventListener("click", (e) => {                 // a click on the dim
   if (e.target !== helpBox || !pressedOutside || e.detail > 1 || performance.now() - helpAt < 400) return;   // not the second press of a double click on Get help, nor a drag that began on the sheet
   if (outside(e)) closeHelp();
 });
-helpBox.addEventListener("close", () => { document.documentElement.classList.remove("held"); document.documentElement.style.paddingRight = ""; const b = document.querySelector("#view.on [data-help]"); if (b) b.focus({ preventScroll: true }); });   // Safari does not return focus by itself
+helpBox.addEventListener("close", () => { document.documentElement.classList.remove("held"); document.documentElement.style.paddingRight = ""; const b = document.querySelector(".screen.on .help-open"); if (b) b.focus({ preventScroll: true }); });   // Safari does not return focus by itself
 helpBox.addEventListener("pointerdown", (e) => { pressedOutside = e.target === helpBox && outside(e); });
 $("help-close").addEventListener("click", closeHelp);
 const again = (e) => e.detail > 0 && performance.now() - shownAt < 350;   // the second tap of a double tap: the button under the finger has just changed its meaning
